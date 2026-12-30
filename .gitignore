@@ -1,0 +1,12 @@
+.env
+*.db
+__pycache__/
+quarantine/
+*.log
+*.iso
+Papers/
+Submission/
+"Report Alert/"
+"FYP ME.pdf"
+Report Alert/
+FYP ME.pdf

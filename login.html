@@ -1,0 +1,238 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8"/>
+<meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+<title>HawkeyeSOC — Connect</title>
+<link rel="icon" href="data:image/svg+xml,%3Csvg%20xmlns%3D%22http://www.w3.org/2000/svg%22%20viewBox%3D%220%200%2064%2064%22%20xmlns:c2pa%3D%22http://c2pa.org/manifest%22%3E%3Cdefs%3E%3ClinearGradient%20id%3D%22hk-g%22%20x1%3D%220%22%20y1%3D%220%22%20x2%3D%221%22%20y2%3D%221%22%3E%3Cstop%20offset%3D%220%22%20stop-color%3D%22%235F01FB%22/%3E%3Cstop%20offset%3D%221%22%20stop-color%3D%22%238b4dff%22/%3E%3C/linearGradient%3E%3C/defs%3E%3Crect%20width%3D%2264%22%20height%3D%2264%22%20rx%3D%2214%22%20fill%3D%22url%28%23hk-g%29%22/%3E%3Cg%20transform%3D%22translate%28-2.5%200%29%22%3E%3Cpath%20d%3D%22M12%2011%20C23%2011.5%2030%2019.5%2030%2032%20L30%2053%20L22%2053%20L22%2032%20C22%2022.5%2018.5%2015.5%2012%2011%20Z%22%20fill%3D%22%23fff%22/%3E%3Cpath%20d%3D%22M41%2013%20L49%2011%20L49%2043.5%20C49%2047.5%2051%2050.5%2054.5%2053%20L46.5%2053%20C43%2051%2041%2047.5%2041%2043%20Z%22%20fill%3D%22%23fff%22/%3E%3Cpath%20d%3D%22M29%2028.5%20L42%2028.5%20L42%2035.5%20L29%2035.5%20Z%22%20fill%3D%22%23fff%22/%3E%3C/g%3E%3Cmetadata%3E%3Cc2pa:manifest%3EAAAWgmp1bWIAAAAeanVtZGMycGEAEQAQgAAAqgA4m3EDYzJwYQAAABZcanVtYgAAAEdqdW1kYzJtYQARABCAAACqADibcQN1cm46YzJwYTo3MTI0YzY3ZS05N2MzLTQ4ZWQtOTY5Ni01NWU1M2Q4YWY4YTYAAAADl2p1bWIAAAApanVtZGMyYXMAEQAQgAAAqgA4m3EDYzJwYS5hc3NlcnRpb25zAAAAALxqdW1iAAAARGp1bWRjYm9yABEAEIAAAKoAOJtxE2MycGEuaW5ncmVkaWVudC52MwAAAAAYYzJzaHlylVj6iSDX9rdmzuz7LAIAAABwY2JvcqNpZGM6Zm9ybWF0bWltYWdlL3N2Zyt4bWxqaW5zdGFuY2VJRHgseG1wOmlpZDo1ZWEzMGU3MC0xNTEzLTQzMWQtYTVhYS1jYTIxNWVlMWYyZGFscmVsYXRpb25zaGlwaHBhcmVudE9mAAAB4mp1bWIAAABBanVtZGNib3IAEQAQgAAAqgA4m3ETYzJwYS5hY3Rpb25zLnYyAAAAABhjMnNonUc2gazLbsO8Saif%2BlrUUgAAAZljYm9yomdhY3Rpb25zgqJmYWN0aW9ua2MycGEub3BlbmVkanBhcmFtZXRlcnOha2luZ3JlZGllbnRzgaJjdXJseC1zZWxmI2p1bWJmPWMycGEuYXNzZXJ0aW9ucy9jMnBhLmluZ3JlZGllbnQudjNkaGFzaFggATBef0P0btMYQh7Bq07KopdtFt4kR4VdXXwqjO94ngqkZmFjdGlvbngdY29tLmFudGhyb3BpYy5jbGF1ZGUucHJvdmlkZWRqcGFyYW1ldGVyc6F4H2NvbS5hbnRocm9waWMub3JpZ2luLWNvbmZpZGVuY2VndW5rbm93bmtkZXNjcmlwdGlvbnhmQ2xhdWRlIHByb3ZpZGVkIHRoaXMgZmlsZSBhdCB0aGUgcmVxdWVzdCBvZiBhIHVzZXIgYW5kIG1heSBoYXZlIGNyZWF0ZWQgb3IgbW9kaWZpZWQgdGhlIGZpbGUgY29udGVudHMubXNvZnR3YXJlQWdlbnShZG5hbWVmQ2xhdWRlcmFsbEFjdGlvbnNJbmNsdWRlZPUAAADIanVtYgAAAEBqdW1kY2JvcgARABCAAACqADibcRNjMnBhLmhhc2guZGF0YQAAAAAYYzJzaBTE5ewArwE5bJ7XmJTEl8AAAACAY2JvcqVjYWxnZnNoYTI1NmNwYWRMAAAAAAAAAAAAAAAAZGhhc2hYIEkVsHxUHPT7rd4TZGbtOtJYZG6cnR9VqEjg%2BMNzSUS0ZG5hbWVuanVtYmYgbWFuaWZlc3RqZXhjbHVzaW9uc4GiZXN0YXJ0GQKJZmxlbmd0aBkeBAAAAj5qdW1iAAAAJ2p1bWRjMmNsABEAEIAAAKoAOJtxA2MycGEuY2xhaW0udjIAAAACD2Nib3KlY2FsZ2ZzaGEyNTZpc2lnbmF0dXJleE1zZWxmI2p1bWJmPS9jMnBhL3VybjpjMnBhOjcxMjRjNjdlLTk3YzMtNDhlZC05Njk2LTU1ZTUzZDhhZjhhNi9jMnBhLnNpZ25hdHVyZWppbnN0YW5jZUlEeCx4bXA6aWlkOjZiNmM2YjcxLTA4MzYtNDJiMy1hOTBhLTNkYzk2ZjVmOTY5MHJjcmVhdGVkX2Fzc2VydGlvbnODomN1cmx4LXNlbGYjanVtYmY9YzJwYS5hc3NlcnRpb25zL2MycGEuaW5ncmVkaWVudC52M2RoYXNoWCABMF5/Q/Ru0xhCHsGrTsqil20W3iRHhV1dfCqM73ieCqJjdXJseCpzZWxmI2p1bWJmPWMycGEuYXNzZXJ0aW9ucy9jMnBhLmFjdGlvbnMudjJkaGFzaFggtCsGDBnI6DYflAyEKtR107bEpOfbrwUIH7%2B3akunJJGiY3VybHgpc2VsZiNqdW1iZj1jMnBhLmFzc2VydGlvbnMvYzJwYS5oYXNoLmRhdGFkaGFzaFggTFCCT2kSp0sxw/LGO3b1c1B/eFEupXNmqcGhqN/15kp0Y2xhaW1fZ2VuZXJhdG9yX2luZm%2BjZG5hbWVvQW50aHJvcGljIEZpbGVzZ3ZlcnNpb25lMS4wLjBrc3BlY1ZlcnNpb25lMi40LjAAABA4anVtYgAAAChqdW1kYzJjcwARABCAAACqADibcQNjMnBhLnNpZ25hdHVyZQAAABAIY2JvctKEWQISogEmGCFZAgowggIGMIIBjaADAgECAhRA5aAK7sI50L64g/oGQgU9Z1UTADAKBggqhkjOPQQDAzBJMRcwFQYDVQQKEw5BbnRocm9waWMsIFBCQzEuMCwGA1UEAxMlQW50aHJvcGljIENvbnRlbnQgQ3JlZGVudGlhbHMgUm9vdCBDQTAeFw0yNjA4MDcxODQzNTZaFw0yODA4MDYxOTQzNTZaMEQxFzAVBgNVBAoTDkFudGhyb3BpYywgUEJDMSkwJwYDVQQDEyBBbnRocm9waWMgQ2xhdWRlIENvbnRlbnQgU2lnbmluZzBZMBMGByqGSM49AgEGCCqGSM49AwEHA0IABJh6CmvLUBgFFNU0vUKlOVtE6djd17L5SuwX0LemFisBM3dkd/3cyjxFA3Qo5S46fX0/ihY0VZ7mfb9KF703t5OjWDBWMA4GA1UdDwEB/wQEAwIHgDAVBgNVHSUEDjAMBgorBgEEAYPoXgIBMAwGA1UdEwEB/wQCMAAwHwYDVR0jBBgwFoAUzlHiBIFOZFsj%2BOPEz5o%2BnMHXXMIwCgYIKoZIzj0EAwMDZwAwZAIwMXMdFJ4BetLLVY7ORuE9noqbbAZOZn/aArXyTwFAZfKrPzxF2vPoJNf1%2BUCdg1XGAjBwX1zd9WGqYkqmL5SFqw1QySjr1zJfpJM9%2B1rdDwSPLMOPOjKuiXjoU/pUUeG9RwmhY3BhZFkNngAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAPZYQFv%2BY1w%2Byk30NDmdWeMzMc4NmV/qQJPVrCqAi2wlgQTduVhaTrAr3DLsRnbxWeSpju8QQ1lr7r4FgWxU7n9Qw9w%3D%3C/c2pa:manifest%3E%3C/metadata%3E%3C/svg%3E">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Space+Grotesk:wght@500;600;700&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet"/>
+<style>
+*, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+:root {
+  --bg:#080a14; --surface:#0e1120; --border:rgba(95,1,251,.18);
+  --text:#e8e6f8; --muted:#9b93d1; --subtle:#b3abe3;
+  --accent:#5F01FB; --surface2:#131629;
+}
+html,body { height:100%; }
+body {
+  font-family:'Inter',sans-serif; background:var(--bg); color:var(--text);
+  min-height:100vh; display:flex; align-items:center; justify-content:center;
+  font-size:14px; position:relative; overflow-x:hidden; padding:30px 20px;
+}
+/* ambient glow */
+body::before, body::after {
+  content:''; position:absolute; border-radius:50%; filter:blur(90px); pointer-events:none; z-index:0;
+}
+body::before { width:420px; height:420px; background:rgba(95,1,251,.22); top:-120px; left:-100px; }
+body::after  { width:380px; height:380px; background:rgba(95,1,251,.14); bottom:-140px; right:-80px; }
+
+.wrap { position:relative; z-index:1; width:100%; max-width:480px; }
+
+.brand { display:flex; align-items:center; gap:12px; justify-content:center; margin-bottom:24px; }
+.logo-mark { padding:0; width:40px; height:40px; background:linear-gradient(135deg,#5F01FB,#8b4dff); border-radius:11px; display:flex; align-items:center; justify-content:center; font-size:18px; font-weight:800; color:#fff; flex-shrink:0; box-shadow:0 2px 10px rgba(95,1,251,.3); font-family:'Space Grotesk',sans-serif; }
+.brand-text { text-align:left; }
+.logo-text { font-size:17px; font-weight:700; color:#fff; line-height:1.1; font-family:'Space Grotesk',sans-serif; letter-spacing:.01em; }
+.logo-sub  { font-size:11px; color:var(--muted); font-weight:400; letter-spacing:.04em; margin-top:1px; }
+
+.card { background:var(--surface); border-radius:20px; padding:30px; width:100%; border:1px solid var(--border); box-shadow:0 30px 60px rgba(0,0,0,.5), 0 0 0 1px rgba(95,1,251,.1); }
+.card-title { font-size:20px; font-weight:700; margin-bottom:6px; color:#fff; font-family:'Space Grotesk',sans-serif; }
+.card-sub   { font-size:13px; color:var(--muted); margin-bottom:24px; }
+.card-section { font-size:10px; font-weight:700; color:var(--muted); text-transform:uppercase; letter-spacing:.1em; margin-bottom:12px; margin-top:20px; }
+.card-section:first-of-type { margin-top:0; }
+.field-row { display:grid; grid-template-columns:1fr 1fr; gap:12px; }
+.field { margin-bottom:14px; }
+.field label { display:block; font-size:10px; font-weight:700; color:var(--muted); margin-bottom:6px; text-transform:uppercase; letter-spacing:.06em; }
+.field input { width:100%; background:rgba(95,1,251,.06); border:1px solid var(--border); border-radius:10px; color:var(--text); padding:10px 14px; font-size:13px; outline:none; font-family:'Inter',sans-serif; transition:all .2s; }
+.field input:focus { border-color:rgba(95,1,251,.6); box-shadow:0 0 0 3px rgba(95,1,251,.12); }
+
+.card-footer { display:flex; gap:10px; justify-content:flex-end; margin-top:24px; padding-top:20px; border-top:1px solid var(--border); }
+.btn { padding:10px 20px; border-radius:9px; font-size:12.5px; font-weight:600; cursor:pointer; border:none; transition:all .2s; font-family:'Inter',sans-serif; letter-spacing:.02em; }
+.btn-primary { background:linear-gradient(135deg,#5F01FB,#8b4dff); color:#fff; box-shadow:0 2px 8px rgba(95,1,251,.25); }
+.btn-primary:hover { box-shadow:0 4px 14px rgba(95,1,251,.4); transform:translateY(-1px); }
+.btn-ghost { background:var(--surface2); color:var(--text); border:1px solid var(--border); }
+.btn-ghost:hover { border-color:rgba(95,1,251,.5); color:#fff; }
+
+.foot-note { text-align:center; font-size:11px; color:var(--subtle); margin-top:20px; }
+
+.error-bar { background:rgba(239,68,68,.12); border:1px solid rgba(239,68,68,.3); border-radius:10px; padding:10px 14px; color:#fca5a5; font-size:12px; margin-bottom:16px; display:none; align-items:center; gap:8px; }
+.error-bar.show { display:flex; }
+.divider { height:1px; background:var(--border); margin:20px 0; }
+.demo-hint { background:rgba(95,1,251,.07); border:1px solid var(--border); border-radius:10px; padding:10px 14px; font-size:11.5px; color:var(--subtle); line-height:1.6; margin-top:14px; }
+.demo-hint code { font-family:'JetBrains Mono',monospace; background:rgba(95,1,251,.12); border:1px solid rgba(95,1,251,.2); border-radius:5px; padding:1px 6px; color:#c4b5fd; }
+.tfa { display:none; }
+.tfa.show { display:block; }
+.tfa-qr { background:#fff; border-radius:12px; padding:12px; width:fit-content; margin:4px auto 14px; }
+.tfa-key { font-family:'JetBrains Mono',monospace; font-size:12px; color:#c4b5fd; background:rgba(95,1,251,.1); border:1px solid var(--border); border-radius:8px; padding:8px 10px; text-align:center; word-break:break-all; margin-bottom:14px; }
+.tfa-steps { font-size:12.5px; color:var(--subtle); line-height:1.7; margin:0 0 14px 18px; }
+.code-input { letter-spacing:.5em; text-align:center; font-size:20px !important; font-family:'JetBrains Mono',monospace !important; }
+</style>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/qrcodejs/1.0.0/qrcode.min.js"></script>
+</head>
+<body>
+
+<div class="wrap">
+  <div class="brand">
+    <div class="logo-mark"><svg viewBox="0 0 64 64" width="100%" height="100%" aria-label="HawkeyeSOC logo" role="img"><g transform="translate(-2.5 0)"><path d="M12 11 C23 11.5 30 19.5 30 32 L30 53 L22 53 L22 32 C22 22.5 18.5 15.5 12 11 Z" fill="#fff"/><path d="M41 13 L49 11 L49 43.5 C49 47.5 51 50.5 54.5 53 L46.5 53 C43 51 41 47.5 41 43 Z" fill="#fff"/><path d="M29 28.5 L42 28.5 L42 35.5 L29 35.5 Z" fill="#fff"/></g></svg></div>
+    <div class="brand-text">
+      <div class="logo-text">HawkeyeSOC</div>
+      <div class="logo-sub">Security Operations Dashboard</div>
+    </div>
+  </div>
+
+  <div class="card">
+    <div class="card-title">Sign in</div>
+    <div class="card-sub">Enter your HawkeyeSOC account details.</div>
+
+    <div class="error-bar" id="login-error">⚠ Invalid username or password.</div>
+
+    <div id="pw-step">
+    <div class="card-section">Analyst login</div>
+    <div class="field-row">
+      <div class="field"><label>Username</label><input id="login-user" placeholder="Enter username"/></div>
+      <div class="field"><label>Password</label><input id="login-pass" type="password" placeholder="Enter password" onkeydown="if(event.key==='Enter')saveConfig()"/></div>
+    </div>
+
+
+    <div class="card-footer">
+      <button class="btn btn-ghost" onclick="useDemoData()">Use demo data</button>
+      <button class="btn btn-primary" onclick="saveConfig()">Sign in & connect</button>
+    </div>
+    </div>
+
+    <!-- Step 2 for admins: 6-digit code from the authenticator app -->
+    <div class="tfa" id="tfa-step">
+      <div id="tfa-setup" style="display:none">
+        <div class="card-section">Set up two-factor login</div>
+        <ol class="tfa-steps">
+          <li>Open Google Authenticator or Microsoft Authenticator on your phone.</li>
+          <li>Tap <b>+</b> and scan this QR code.</li>
+          <li>Type the 6-digit code it shows.</li>
+        </ol>
+        <div class="tfa-qr" id="tfa-qr"></div>
+        <div class="tfa-key" id="tfa-key" title="Can't scan? Choose 'Enter a setup key' in the app and type this."></div>
+      </div>
+      <div id="tfa-verify" class="card-section">Two-factor code</div>
+      <div class="field"><label>6-digit code from your authenticator app</label>
+        <input id="tfa-code" class="code-input" inputmode="numeric" autocomplete="one-time-code" maxlength="6" placeholder="000000"
+               onkeydown="if(event.key==='Enter')verify2fa()"/></div>
+      <div class="card-footer">
+        <button class="btn btn-ghost" onclick="backToPassword()">Back</button>
+        <button class="btn btn-primary" id="tfa-btn" onclick="verify2fa()">Verify</button>
+      </div>
+    </div>
+  </div>
+
+  <div class="foot-note">HawkeyeSOC · Final Year Project SOC Dashboard</div>
+</div>
+
+<script>
+// The password is checked by proxy.py on the server, not in this page.
+async function checkLogin() {
+  const u = document.getElementById('login-user').value.trim();
+  const p = document.getElementById('login-pass').value;
+  const err = document.getElementById('login-error');
+  try {
+    const r = await fetch('/api/login', {
+      method: 'POST', credentials: 'same-origin',
+      headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify({ username: u, password: p })
+    });
+    const data = await r.json();
+    if (!r.ok) {
+      err.textContent = '⚠ ' + (data.error || 'Invalid username or password.');
+      err.classList.add('show');
+      return null;
+    }
+    err.classList.remove('show');
+    if (data.user) {
+      sessionStorage.setItem('hawkeye-analyst', data.user);
+      sessionStorage.setItem('hawkeye-role', data.role);
+    }
+    return data;
+  } catch (e) {
+    err.textContent = '⚠ Cannot reach the server. Is proxy.py running?';
+    err.classList.add('show');
+    return null;
+  }
+}
+
+let WANT_DEMO = false;
+function goDashboard(demo) {
+  sessionStorage.setItem('hawkeye-cfg', JSON.stringify({ demo }));
+  window.location.href = '/hawkeye-dashboard.html';
+}
+
+async function startLogin(demo) {
+  const data = await checkLogin();
+  if (!data) return;
+  if (data.need_2fa || data.setup_2fa) return show2fa(data, demo);
+  goDashboard(demo);
+}
+function saveConfig()  { return startLogin(false); }
+function useDemoData() { return startLogin(true); }
+
+// ── 2FA step (admins only) ──
+function show2fa(data, demo) {
+  WANT_DEMO = demo;
+  sessionStorage.removeItem('hawkeye-analyst'); sessionStorage.removeItem('hawkeye-role');
+  document.getElementById('pw-step').style.display = 'none';
+  document.getElementById('tfa-step').classList.add('show');
+  document.querySelector('.card-title').textContent = data.setup_2fa ? 'Turn on 2FA' : 'Two-factor login';
+  document.querySelector('.card-sub').textContent = data.setup_2fa
+    ? 'Admin accounts need a second step. You only do this setup once.'
+    : 'Enter the code from your authenticator app.';
+  const setup = document.getElementById('tfa-setup');
+  setup.style.display = data.setup_2fa ? '' : 'none';
+  document.getElementById('tfa-verify').style.display = data.setup_2fa ? 'none' : '';
+  if (data.setup_2fa) {
+    const qr = document.getElementById('tfa-qr'); qr.innerHTML = '';
+    if (window.QRCode) new QRCode(qr, { text: data.uri, width: 180, height: 180, correctLevel: QRCode.CorrectLevel.M });
+    else qr.style.display = 'none';
+    document.getElementById('tfa-key').textContent = 'Setup key: ' + data.secret.replace(/(.{4})/g, '$1 ').trim();
+  }
+  const c = document.getElementById('tfa-code'); c.value = ''; setTimeout(() => c.focus(), 30);
+}
+
+function backToPassword() {
+  fetch('/api/logout', { method:'POST', credentials:'same-origin' }).catch(() => {});
+  document.getElementById('tfa-step').classList.remove('show');
+  document.getElementById('pw-step').style.display = '';
+  document.getElementById('tfa-qr').innerHTML = ''; document.getElementById('tfa-key').textContent = '';
+  document.querySelector('.card-title').textContent = 'Sign in';
+  document.querySelector('.card-sub').textContent = 'Enter your HawkeyeSOC account details.';
+  document.getElementById('login-pass').value = '';
+  document.getElementById('login-error').classList.remove('show');
+}
+
+async function verify2fa() {
+  const err = document.getElementById('login-error');
+  const code = document.getElementById('tfa-code').value.replace(/\s/g, '');
+  if (!/^\d{6}$/.test(code)) { err.textContent = '⚠ Enter the 6-digit code.'; err.classList.add('show'); return; }
+  const btn = document.getElementById('tfa-btn'); btn.disabled = true;
+  try {
+    const r = await fetch('/api/login/2fa', { method:'POST', credentials:'same-origin',
+      headers:{ 'Content-Type':'application/json' }, body: JSON.stringify({ code }) });
+    const data = await r.json();
+    if (!r.ok) {
+      err.textContent = '⚠ ' + (data.error || 'Wrong code.'); err.classList.add('show');
+      document.getElementById('tfa-code').value = '';
+      if (data.restart) { const m = err.textContent; backToPassword(); err.textContent = m; err.classList.add('show'); }
+      return;
+    }
+    err.classList.remove('show');
+    sessionStorage.setItem('hawkeye-analyst', data.user);
+    sessionStorage.setItem('hawkeye-role', data.role);
+    goDashboard(WANT_DEMO);
+  } catch (e) {
+    err.textContent = '⚠ Cannot reach the server. Is proxy.py running?'; err.classList.add('show');
+  } finally { btn.disabled = false; }
+}
+
+// Already signed in? The server decides, so ask it.
+fetch('/api/me', { credentials: 'same-origin' }).then(r => {
+  if (r.ok) window.location.href = '/hawkeye-dashboard.html';
+}).catch(() => {});
+</script>
+
+</body>
+</html>

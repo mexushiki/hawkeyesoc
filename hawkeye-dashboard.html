@@ -1,0 +1,1899 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8"/>
+<meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+<title>HawkeyeSOC Dashboard</title>
+<link rel="icon" href="data:image/svg+xml,%3Csvg%20xmlns%3D%22http://www.w3.org/2000/svg%22%20viewBox%3D%220%200%2064%2064%22%20xmlns:c2pa%3D%22http://c2pa.org/manifest%22%3E%3Cdefs%3E%3ClinearGradient%20id%3D%22hk-g%22%20x1%3D%220%22%20y1%3D%220%22%20x2%3D%221%22%20y2%3D%221%22%3E%3Cstop%20offset%3D%220%22%20stop-color%3D%22%235F01FB%22/%3E%3Cstop%20offset%3D%221%22%20stop-color%3D%22%238b4dff%22/%3E%3C/linearGradient%3E%3C/defs%3E%3Crect%20width%3D%2264%22%20height%3D%2264%22%20rx%3D%2214%22%20fill%3D%22url%28%23hk-g%29%22/%3E%3Cg%20transform%3D%22translate%28-2.5%200%29%22%3E%3Cpath%20d%3D%22M12%2011%20C23%2011.5%2030%2019.5%2030%2032%20L30%2053%20L22%2053%20L22%2032%20C22%2022.5%2018.5%2015.5%2012%2011%20Z%22%20fill%3D%22%23fff%22/%3E%3Cpath%20d%3D%22M41%2013%20L49%2011%20L49%2043.5%20C49%2047.5%2051%2050.5%2054.5%2053%20L46.5%2053%20C43%2051%2041%2047.5%2041%2043%20Z%22%20fill%3D%22%23fff%22/%3E%3Cpath%20d%3D%22M29%2028.5%20L42%2028.5%20L42%2035.5%20L29%2035.5%20Z%22%20fill%3D%22%23fff%22/%3E%3C/g%3E%3Cmetadata%3E%3Cc2pa:manifest%3EAAAWgmp1bWIAAAAeanVtZGMycGEAEQAQgAAAqgA4m3EDYzJwYQAAABZcanVtYgAAAEdqdW1kYzJtYQARABCAAACqADibcQN1cm46YzJwYTo3MTI0YzY3ZS05N2MzLTQ4ZWQtOTY5Ni01NWU1M2Q4YWY4YTYAAAADl2p1bWIAAAApanVtZGMyYXMAEQAQgAAAqgA4m3EDYzJwYS5hc3NlcnRpb25zAAAAALxqdW1iAAAARGp1bWRjYm9yABEAEIAAAKoAOJtxE2MycGEuaW5ncmVkaWVudC52MwAAAAAYYzJzaHlylVj6iSDX9rdmzuz7LAIAAABwY2JvcqNpZGM6Zm9ybWF0bWltYWdlL3N2Zyt4bWxqaW5zdGFuY2VJRHgseG1wOmlpZDo1ZWEzMGU3MC0xNTEzLTQzMWQtYTVhYS1jYTIxNWVlMWYyZGFscmVsYXRpb25zaGlwaHBhcmVudE9mAAAB4mp1bWIAAABBanVtZGNib3IAEQAQgAAAqgA4m3ETYzJwYS5hY3Rpb25zLnYyAAAAABhjMnNonUc2gazLbsO8Saif%2BlrUUgAAAZljYm9yomdhY3Rpb25zgqJmYWN0aW9ua2MycGEub3BlbmVkanBhcmFtZXRlcnOha2luZ3JlZGllbnRzgaJjdXJseC1zZWxmI2p1bWJmPWMycGEuYXNzZXJ0aW9ucy9jMnBhLmluZ3JlZGllbnQudjNkaGFzaFggATBef0P0btMYQh7Bq07KopdtFt4kR4VdXXwqjO94ngqkZmFjdGlvbngdY29tLmFudGhyb3BpYy5jbGF1ZGUucHJvdmlkZWRqcGFyYW1ldGVyc6F4H2NvbS5hbnRocm9waWMub3JpZ2luLWNvbmZpZGVuY2VndW5rbm93bmtkZXNjcmlwdGlvbnhmQ2xhdWRlIHByb3ZpZGVkIHRoaXMgZmlsZSBhdCB0aGUgcmVxdWVzdCBvZiBhIHVzZXIgYW5kIG1heSBoYXZlIGNyZWF0ZWQgb3IgbW9kaWZpZWQgdGhlIGZpbGUgY29udGVudHMubXNvZnR3YXJlQWdlbnShZG5hbWVmQ2xhdWRlcmFsbEFjdGlvbnNJbmNsdWRlZPUAAADIanVtYgAAAEBqdW1kY2JvcgARABCAAACqADibcRNjMnBhLmhhc2guZGF0YQAAAAAYYzJzaBTE5ewArwE5bJ7XmJTEl8AAAACAY2JvcqVjYWxnZnNoYTI1NmNwYWRMAAAAAAAAAAAAAAAAZGhhc2hYIEkVsHxUHPT7rd4TZGbtOtJYZG6cnR9VqEjg%2BMNzSUS0ZG5hbWVuanVtYmYgbWFuaWZlc3RqZXhjbHVzaW9uc4GiZXN0YXJ0GQKJZmxlbmd0aBkeBAAAAj5qdW1iAAAAJ2p1bWRjMmNsABEAEIAAAKoAOJtxA2MycGEuY2xhaW0udjIAAAACD2Nib3KlY2FsZ2ZzaGEyNTZpc2lnbmF0dXJleE1zZWxmI2p1bWJmPS9jMnBhL3VybjpjMnBhOjcxMjRjNjdlLTk3YzMtNDhlZC05Njk2LTU1ZTUzZDhhZjhhNi9jMnBhLnNpZ25hdHVyZWppbnN0YW5jZUlEeCx4bXA6aWlkOjZiNmM2YjcxLTA4MzYtNDJiMy1hOTBhLTNkYzk2ZjVmOTY5MHJjcmVhdGVkX2Fzc2VydGlvbnODomN1cmx4LXNlbGYjanVtYmY9YzJwYS5hc3NlcnRpb25zL2MycGEuaW5ncmVkaWVudC52M2RoYXNoWCABMF5/Q/Ru0xhCHsGrTsqil20W3iRHhV1dfCqM73ieCqJjdXJseCpzZWxmI2p1bWJmPWMycGEuYXNzZXJ0aW9ucy9jMnBhLmFjdGlvbnMudjJkaGFzaFggtCsGDBnI6DYflAyEKtR107bEpOfbrwUIH7%2B3akunJJGiY3VybHgpc2VsZiNqdW1iZj1jMnBhLmFzc2VydGlvbnMvYzJwYS5oYXNoLmRhdGFkaGFzaFggTFCCT2kSp0sxw/LGO3b1c1B/eFEupXNmqcGhqN/15kp0Y2xhaW1fZ2VuZXJhdG9yX2luZm%2BjZG5hbWVvQW50aHJvcGljIEZpbGVzZ3ZlcnNpb25lMS4wLjBrc3BlY1ZlcnNpb25lMi40LjAAABA4anVtYgAAAChqdW1kYzJjcwARABCAAACqADibcQNjMnBhLnNpZ25hdHVyZQAAABAIY2JvctKEWQISogEmGCFZAgowggIGMIIBjaADAgECAhRA5aAK7sI50L64g/oGQgU9Z1UTADAKBggqhkjOPQQDAzBJMRcwFQYDVQQKEw5BbnRocm9waWMsIFBCQzEuMCwGA1UEAxMlQW50aHJvcGljIENvbnRlbnQgQ3JlZGVudGlhbHMgUm9vdCBDQTAeFw0yNjA4MDcxODQzNTZaFw0yODA4MDYxOTQzNTZaMEQxFzAVBgNVBAoTDkFudGhyb3BpYywgUEJDMSkwJwYDVQQDEyBBbnRocm9waWMgQ2xhdWRlIENvbnRlbnQgU2lnbmluZzBZMBMGByqGSM49AgEGCCqGSM49AwEHA0IABJh6CmvLUBgFFNU0vUKlOVtE6djd17L5SuwX0LemFisBM3dkd/3cyjxFA3Qo5S46fX0/ihY0VZ7mfb9KF703t5OjWDBWMA4GA1UdDwEB/wQEAwIHgDAVBgNVHSUEDjAMBgorBgEEAYPoXgIBMAwGA1UdEwEB/wQCMAAwHwYDVR0jBBgwFoAUzlHiBIFOZFsj%2BOPEz5o%2BnMHXXMIwCgYIKoZIzj0EAwMDZwAwZAIwMXMdFJ4BetLLVY7ORuE9noqbbAZOZn/aArXyTwFAZfKrPzxF2vPoJNf1%2BUCdg1XGAjBwX1zd9WGqYkqmL5SFqw1QySjr1zJfpJM9%2B1rdDwSPLMOPOjKuiXjoU/pUUeG9RwmhY3BhZFkNngAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAPZYQFv%2BY1w%2Byk30NDmdWeMzMc4NmV/qQJPVrCqAi2wlgQTduVhaTrAr3DLsRnbxWeSpju8QQ1lr7r4FgWxU7n9Qw9w%3D%3C/c2pa:manifest%3E%3C/metadata%3E%3C/svg%3E">
+<script>
+// ── Auth guard: the server also blocks this page without a login; this just handles an expired session ──
+fetch('/api/me', { credentials: 'same-origin' }).then(r => {
+  if (!r.ok) window.location.href = '/login.html';
+  return r.json();
+}).then(me => {
+  if (me && me.user) { sessionStorage.setItem('hawkeye-analyst', me.user); sessionStorage.setItem('hawkeye-role', me.role); }
+}).catch(() => { window.location.href = '/login.html'; });
+</script>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Space+Grotesk:wght@500;600;700&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet"/>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/Chart.js/4.4.1/chart.umd.min.js"></script>
+<style>
+*, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+:root {
+  --bg:#080a14; --surface:#0e1120; --sidebar:#0B0D1B; --border:rgba(95,1,251,.18);
+  --text:#e8e6f8; --muted:#9b93d1; --subtle:#b3abe3;
+  --red:#ef4444; --red-bg:rgba(239,68,68,.12); --orange:#f97316; --orange-bg:rgba(249,115,22,.12);
+  --yellow:#f59e0b; --yellow-bg:rgba(245,158,11,.12); --green:#10b981; --green-bg:rgba(16,185,129,.12);
+  --blue:#5F01FB; --blue-bg:rgba(95,1,251,.15); --purple:#5F01FB; --accent:#5F01FB;
+  --accent-glow:rgba(95,1,251,.4); --surface2:#131629;
+  --sidebar-w:230px;
+}
+body { font-family:'Inter',sans-serif; background:var(--bg); color:var(--text); min-height:100vh; display:flex; font-size:14px; }
+/* Scrollbar */
+::-webkit-scrollbar { width:4px; } ::-webkit-scrollbar-track { background:transparent; } ::-webkit-scrollbar-thumb { background:rgba(95,1,251,.4); border-radius:99px; }
+
+/* ── Sidebar ── */
+.sidebar { width:var(--sidebar-w); background:var(--sidebar); min-height:100vh; display:flex; flex-direction:column; flex-shrink:0; position:sticky; top:0; height:100vh; overflow:hidden; border-right:1px solid var(--border); }
+.sidebar-logo { padding:26px 20px 22px; display:flex; align-items:center; gap:12px; border-bottom:1px solid var(--border); }
+.logo-mark { padding:0; width:36px; height:36px; background:linear-gradient(135deg,#5F01FB,#8b4dff); border-radius:10px; display:flex; align-items:center; justify-content:center; font-size:16px; font-weight:800; color:#fff; flex-shrink:0; box-shadow:0 2px 8px rgba(95,1,251,.25); font-family:'Space Grotesk',sans-serif; }
+.logo-text { font-size:15px; font-weight:700; color:#fff; line-height:1.1; font-family:'Space Grotesk',sans-serif; letter-spacing:.01em; }
+.logo-sub  { font-size:10px; color:var(--muted); font-weight:400; letter-spacing:.04em; }
+.sidebar-nav { padding:16px 12px; flex:1; overflow-y:auto; }
+.nav-label { font-size:9px; color:var(--muted); letter-spacing:.12em; text-transform:uppercase; padding:0 10px; margin-bottom:6px; margin-top:18px; }
+.nav-label:first-child { margin-top:0; }
+.nav-item { display:flex; align-items:center; gap:10px; padding:10px 12px; border-radius:10px; color:rgba(255,255,255,.45); font-size:12.5px; font-weight:500; cursor:pointer; transition:all .2s; margin-bottom:2px; user-select:none; }
+.nav-item:hover { background:rgba(95,1,251,.2); color:rgba(255,255,255,.85); }
+.nav-item.active { background:linear-gradient(135deg,rgba(95,1,251,.22),rgba(95,1,251,.08)); color:#fff; border:1px solid rgba(95,1,251,.3); }
+.nav-icon { font-size:14px; width:18px; text-align:center; flex-shrink:0; }
+.nav-badge { margin-left:auto; background:rgba(239,68,68,.25); color:#fca5a5; font-size:10px; font-weight:700; padding:2px 7px; border-radius:99px; border:1px solid rgba(239,68,68,.3); }
+.sidebar-footer { padding:16px; border-top:1px solid var(--border); }
+.server-status { background:rgba(95,1,251,.1); border:1px solid rgba(95,1,251,.2); border-radius:12px; padding:12px; }
+.server-status-label { font-size:9px; color:var(--muted); text-transform:uppercase; letter-spacing:.1em; margin-bottom:7px; }
+.server-status-row { display:flex; align-items:center; gap:7px; }
+.status-dot { width:7px; height:7px; border-radius:50%; background:var(--green); flex-shrink:0; box-shadow:0 0 6px var(--green); }
+.status-dot.offline { background:var(--red); box-shadow:0 0 6px var(--red); }
+.status-text { font-size:12px; color:rgba(255,255,255,.75); font-weight:600; }
+.status-ip { font-family:'JetBrains Mono',monospace; font-size:10px; color:var(--muted); margin-top:3px; }
+
+/* ── Main ── */
+.main { flex:1; display:flex; flex-direction:column; min-width:0; }
+.topbar { background:rgba(14,17,32,.85); backdrop-filter:blur(12px); border-bottom:1px solid var(--border); padding:0 28px; height:64px; display:flex; align-items:center; justify-content:space-between; position:sticky; top:0; z-index:50; }
+.topbar-left { display:flex; align-items:center; gap:12px; }
+.page-title { font-size:17px; font-weight:700; color:#fff; font-family:'Space Grotesk',sans-serif; letter-spacing:.01em; }
+.page-sub   { font-size:11px; color:var(--muted); margin-top:1px; }
+.topbar-right { display:flex; align-items:center; gap:10px; }
+.time-select { background:var(--surface2); border:1px solid var(--border); border-radius:9px; color:var(--text); padding:7px 12px; font-size:12px; font-family:'Inter',sans-serif; cursor:pointer; outline:none; }
+.time-select:focus { border-color:var(--accent); }
+.btn { padding:8px 18px; border-radius:9px; font-size:12px; font-weight:600; cursor:pointer; border:none; transition:all .2s; font-family:'Inter',sans-serif; letter-spacing:.02em; }
+.btn-primary { background:linear-gradient(135deg,#5F01FB,#8b4dff); color:#fff; box-shadow:0 2px 8px rgba(95,1,251,.25); }
+.btn-primary:hover { box-shadow:0 4px 14px rgba(95,1,251,.4); transform:translateY(-1px); }
+.btn-ghost { background:var(--surface2); color:var(--text); border:1px solid var(--border); }
+.btn-ghost:hover { border-color:rgba(95,1,251,.5); color:#fff; }
+.btn-sm { padding:5px 12px; font-size:11px; }
+.connected-pill { display:flex; align-items:center; gap:6px; background:rgba(16,185,129,.12); border:1px solid rgba(16,185,129,.3); color:#34d399; padding:5px 14px; border-radius:99px; font-size:11px; font-weight:600; }
+.connected-pill::before { content:''; width:6px; height:6px; border-radius:50%; background:#10b981; display:block; box-shadow:0 0 6px #10b981; }
+
+/* ── Pages ── */
+.page { display:none; padding:28px; flex:1; }
+.page.active { display:block; }
+
+/* ── Cards & layout ── */
+.card { background:var(--surface); border:1px solid var(--border); border-radius:16px; padding:22px; transition:border-color .2s; }
+.card:hover { border-color:rgba(95,1,251,.3); }
+.card-header { display:flex; align-items:center; justify-content:space-between; margin-bottom:18px; }
+.card-title { font-size:13px; font-weight:700; color:#fff; font-family:'Space Grotesk',sans-serif; }
+.card-sub   { font-size:11px; color:var(--muted); margin-top:2px; }
+.chart-wrap { position:relative; height:200px; }
+.section-header { display:flex; align-items:center; justify-content:space-between; margin-bottom:16px; }
+.section-title { font-size:10px; font-weight:700; color:var(--muted); text-transform:uppercase; letter-spacing:.1em; }
+.grid2 { display:grid; grid-template-columns:1fr 1fr; gap:16px; margin-bottom:24px; }
+.grid21 { display:grid; grid-template-columns:2fr 1fr; gap:16px; margin-bottom:24px; }
+.grid31 { display:grid; grid-template-columns:3fr 1fr; gap:16px; margin-bottom:24px; }
+@media(max-width:900px){.grid2,.grid21,.grid31{grid-template-columns:1fr;}}
+
+/* ── KPI Cards ── */
+.kpi-grid { display:grid; grid-template-columns:repeat(6,1fr); gap:10px; margin-bottom:24px; }
+@media(max-width:1300px){.kpi-grid{grid-template-columns:repeat(3,1fr);}}
+.kpi-card { background:var(--surface); border:1px solid var(--border); border-radius:16px; padding:20px; position:relative; overflow:hidden; transition:transform .2s, box-shadow .2s, border-color .2s; }
+.kpi-card:hover { transform:translateY(-3px); }
+.kpi-card::before { content:''; position:absolute; top:0; left:0; right:0; height:2px; border-radius:16px 16px 0 0; }
+.kpi-card::after  { content:''; position:absolute; top:0; right:0; width:80px; height:80px; border-radius:50%; opacity:.07; }
+.kpi-card.danger::before  { background:linear-gradient(90deg,var(--red),transparent); }
+.kpi-card.warning::before { background:linear-gradient(90deg,var(--orange),transparent); }
+.kpi-card.caution::before { background:linear-gradient(90deg,var(--yellow),transparent); }
+.kpi-card.success::before { background:linear-gradient(90deg,var(--green),transparent); }
+.kpi-card.info::before    { background:linear-gradient(90deg,#5F01FB,transparent); }
+.kpi-card.danger::after   { background:var(--red);    top:-20px; right:-20px; }
+.kpi-card.warning::after  { background:var(--orange); top:-20px; right:-20px; }
+.kpi-card.caution::after  { background:var(--yellow); top:-20px; right:-20px; }
+.kpi-card.success::after  { background:var(--green);  top:-20px; right:-20px; }
+.kpi-card.info::after     { background:#5F01FB;        top:-20px; right:-20px; }
+.kpi-card.danger:hover  { border-color:rgba(239,68,68,.4);   box-shadow:0 8px 32px rgba(239,68,68,.15); }
+.kpi-card.warning:hover { border-color:rgba(249,115,22,.4);  box-shadow:0 8px 32px rgba(249,115,22,.15); }
+.kpi-card.caution:hover { border-color:rgba(245,158,11,.4);  box-shadow:0 8px 32px rgba(245,158,11,.15); }
+.kpi-card.success:hover { border-color:rgba(16,185,129,.4);  box-shadow:0 8px 32px rgba(16,185,129,.15); }
+.kpi-card.info:hover    { border-color:rgba(95,1,251,.4);    box-shadow:0 8px 32px rgba(95,1,251,.15); }
+.kpi-icon { width:38px; height:38px; border-radius:11px; display:flex; align-items:center; justify-content:center; font-size:17px; margin-bottom:14px; }
+.kpi-card.danger  .kpi-icon { background:var(--red-bg); }
+.kpi-card.warning .kpi-icon { background:var(--orange-bg); }
+.kpi-card.caution .kpi-icon { background:var(--yellow-bg); }
+.kpi-card.success .kpi-icon { background:var(--green-bg); }
+.kpi-card.info    .kpi-icon { background:var(--blue-bg); }
+.kpi-label { font-size:11px; color:var(--muted); font-weight:500; margin-bottom:6px; letter-spacing:.02em; }
+.kpi-value { font-size:32px; font-weight:700; line-height:1; margin-bottom:5px; font-family:'Space Grotesk',sans-serif; }
+.kpi-card.danger  .kpi-value { color:var(--red); }
+.kpi-card.warning .kpi-value { color:var(--orange); }
+.kpi-card.caution .kpi-value { color:var(--yellow); }
+.kpi-card.success .kpi-value { color:var(--green); }
+.kpi-card.info    .kpi-value { color:#a78bfa; }
+.kpi-sub { font-size:11px; color:var(--subtle); }
+
+/* ── Tables ── */
+.data-table { width:100%; border-collapse:collapse; font-size:12px; }
+.data-table th { text-align:left; color:var(--muted); font-weight:600; font-size:10px; padding:0 12px 12px; border-bottom:1px solid var(--border); text-transform:uppercase; letter-spacing:.08em; }
+.data-table td { padding:11px 12px; border-bottom:1px solid rgba(95,1,251,.08); vertical-align:middle; color:var(--text); }
+.data-table tr:last-child td { border-bottom:none; }
+.data-table tr:hover td { background:rgba(95,1,251,.06); }
+.data-table.full { width:100%; }
+
+/* ── Badges ── */
+.lvl { display:inline-flex; align-items:center; justify-content:center; min-width:28px; height:20px; border-radius:5px; font-size:10px; font-weight:700; padding:0 5px; font-family:'JetBrains Mono',monospace; }
+.lvl-critical { background:var(--red-bg);    color:var(--red);    border:1px solid rgba(239,68,68,.2); }
+.lvl-high     { background:var(--orange-bg); color:var(--orange); border:1px solid rgba(249,115,22,.2); }
+.lvl-medium   { background:var(--yellow-bg); color:var(--yellow); border:1px solid rgba(245,158,11,.2); }
+.lvl-low      { background:var(--blue-bg);   color:var(--blue);   border:1px solid rgba(95,1,251,.2); }
+.badge { display:inline-flex; align-items:center; gap:5px; padding:3px 8px; border-radius:99px; font-size:10px; font-weight:600; }
+.badge-green  { background:var(--green-bg); color:#065f46; border:1px solid rgba(16,185,129,.2); }
+.badge-red    { background:var(--red-bg);   color:#991b1b; border:1px solid rgba(239,68,68,.2); }
+.badge-yellow { background:var(--yellow-bg);color:#78350f; border:1px solid rgba(245,158,11,.2); }
+.badge-blue   { background:var(--blue-bg);  color:#1e3a8a; border:1px solid rgba(59,130,246,.2); }
+.badge-dot { width:5px; height:5px; border-radius:50%; background:currentColor; }
+.agent-tag { background:rgba(95,1,251,.12); border:1px solid rgba(95,1,251,.25); border-radius:6px; padding:2px 9px; font-size:11px; color:#a78bfa; font-weight:600; font-family:'JetBrains Mono',monospace; }
+.time-tag  { font-family:'JetBrains Mono',monospace; font-size:11px; color:var(--subtle); white-space:nowrap; }
+.rule-desc { color:var(--text); font-weight:500; max-width:260px; white-space:nowrap; overflow:hidden; text-overflow:ellipsis; }
+
+/* ── Agent cards ── */
+.agent-grid { display:grid; grid-template-columns:repeat(auto-fill,minmax(280px,1fr)); gap:14px; margin-bottom:24px; }
+.agent-card { background:var(--surface); border:1px solid var(--border); border-radius:16px; padding:20px; display:flex; gap:14px; align-items:flex-start; position:relative; cursor:pointer; transition:transform .18s ease, box-shadow .18s ease, border-color .18s ease; }
+.agent-card:hover { transform:translateY(-3px); border-color:rgba(95,1,251,.45); box-shadow:0 12px 32px rgba(95,1,251,.15); }
+.agent-card:focus-visible { outline:2px solid var(--accent); outline-offset:2px; }
+.agent-card::after { content:'View details →'; position:absolute; right:16px; top:16px; font-size:10px; font-weight:600; color:var(--accent); opacity:0; transform:translateX(-4px); transition:opacity .18s, transform .18s; }
+.agent-card:hover::after { opacity:1; transform:translateX(0); }
+.agent-avatar { width:46px; height:46px; border-radius:12px; display:flex; align-items:center; justify-content:center; font-size:14px; font-weight:700; flex-shrink:0; position:relative; }
+.agent-avatar .live-dot { position:absolute; right:-3px; bottom:-3px; width:12px; height:12px; border-radius:50%; background:var(--green); border:2px solid var(--surface); }
+.agent-avatar .live-dot.off { background:var(--red); }
+.agent-card-info h4 { font-size:14px; font-weight:700; color:var(--text); margin-bottom:3px; }
+.agent-card-info p  { font-size:11px; color:var(--muted); margin-bottom:10px; font-family:'JetBrains Mono',monospace; }
+.agent-meta { display:flex; gap:6px; flex-wrap:wrap; }
+
+
+/* ── Agent activity (ranked list) ── */
+.activity-list { display:flex; flex-direction:column; }
+.activity-summary { display:flex; gap:28px; padding:2px 0 16px; margin-bottom:6px; border-bottom:1px solid var(--border); }
+.activity-summary-item .v { font-size:22px; font-weight:700; line-height:1.1; }
+.activity-summary-item .l { font-size:11px; color:var(--muted); margin-top:2px; }
+.activity-row { display:grid; grid-template-columns:34px 190px 1fr 120px; align-items:center; gap:14px; padding:14px 8px; border-radius:10px; cursor:pointer; transition:background .15s; }
+.activity-row:hover { background:rgba(95,1,251,.08); }
+.activity-row + .activity-row { border-top:1px solid var(--border); }
+.activity-rank { font-family:'JetBrains Mono',monospace; font-size:12px; font-weight:600; color:var(--subtle); text-align:center; }
+.activity-name { display:flex; align-items:center; gap:10px; min-width:0; }
+.activity-ava { width:32px; height:32px; border-radius:9px; display:flex; align-items:center; justify-content:center; font-size:11px; font-weight:700; flex-shrink:0; }
+.activity-name-text { font-size:13px; font-weight:600; color:var(--text); white-space:nowrap; overflow:hidden; text-overflow:ellipsis; }
+.activity-track { height:10px; background:var(--bg); border-radius:99px; overflow:hidden; }
+.activity-fill { height:100%; border-radius:99px; transition:width .6s cubic-bezier(.2,.8,.2,1); }
+.activity-num { text-align:right; font-size:13px; color:var(--muted); }
+.activity-num strong { font-size:16px; color:var(--text); margin-right:6px; }
+@media(max-width:800px){ .activity-row{grid-template-columns:28px 1fr 80px;} .activity-track{grid-column:1 / -1; order:5;} }
+
+
+/* ── Alert groups ── */
+.alert-group { position:relative; overflow:hidden; }
+.alert-group::before { content:''; position:absolute; left:0; top:0; bottom:0; width:4px; }
+.alert-group.priority { border-color:rgba(239,68,68,.25); }
+.alert-group.priority::before { background:linear-gradient(180deg,var(--red),var(--orange)); }
+.alert-group.medium::before { background:var(--yellow); opacity:.7; }
+.alert-group.low::before { background:#5F01FB; opacity:.5; }
+.group-icon { width:34px; height:34px; border-radius:10px; display:flex; align-items:center; justify-content:center; font-size:15px; flex-shrink:0; }
+.alert-group.priority .group-icon { background:var(--red-bg); color:var(--red); }
+.alert-group.medium .group-icon { background:var(--yellow-bg); color:var(--yellow); }
+.alert-group.low .group-icon { background:var(--blue-bg); color:#a78bfa; }
+.group-count { font-size:12px; font-weight:700; padding:4px 12px; border-radius:99px; }
+.alert-group.priority .group-count { background:var(--red-bg); color:var(--red); border:1px solid rgba(239,68,68,.2); }
+.alert-group.medium .group-count { background:var(--yellow-bg); color:var(--yellow); border:1px solid rgba(245,158,11,.2); }
+.alert-group.low .group-count { background:var(--blue-bg); color:#a78bfa; border:1px solid rgba(95,1,251,.2); }
+.alert-group.priority .data-table tr:hover td { background:rgba(239,68,68,.08); }
+.alert-group.medium .data-table tr:hover td { background:rgba(245,158,11,.06); }
+.alert-group.low .data-table tr:hover td { background:rgba(95,1,251,.06); }
+
+
+/* ── Settings page ── */
+.settings-grid { display:grid; grid-template-columns:1.25fr 1fr; gap:16px; align-items:start; }
+.settings-col { display:flex; flex-direction:column; gap:16px; }
+@media(max-width:1000px){ .settings-grid{grid-template-columns:1fr;} }
+.set-icon { width:36px; height:36px; border-radius:10px; display:flex; align-items:center; justify-content:center; font-size:16px; flex-shrink:0; }
+.field-row3 { display:grid; grid-template-columns:repeat(3,1fr); gap:12px; }
+.field select { width:100%; background:var(--bg); border:1px solid var(--border); border-radius:9px; color:var(--text); padding:9px 12px; font-size:13px; outline:none; font-family:'Plus Jakarta Sans',sans-serif; cursor:pointer; }
+.field select:focus { border-color:var(--accent); box-shadow:0 0 0 3px rgba(59,130,246,.1); }
+.set-label { font-size:11px; font-weight:600; color:var(--muted); text-transform:uppercase; letter-spacing:.04em; margin:4px 0 8px; }
+.set-note { font-size:11px; color:var(--muted); background:var(--bg); border:1px dashed var(--border); border-radius:10px; padding:10px 12px; margin-top:14px; line-height:1.5; }
+.check-row { display:flex; gap:10px; flex-wrap:wrap; }
+.check { display:inline-flex; align-items:center; gap:8px; padding:8px 14px; border:1px solid var(--border); border-radius:10px; font-size:12px; font-weight:600; cursor:pointer; user-select:none; background:var(--surface); }
+.check input { accent-color:var(--accent); width:15px; height:15px; cursor:pointer; }
+.check-red:has(input:checked)    { background:var(--red-bg);    border-color:rgba(239,68,68,.35);  color:#991b1b; }
+.check-orange:has(input:checked) { background:var(--orange-bg); border-color:rgba(249,115,22,.35); color:#9a3412; }
+.level-preview { display:flex; flex-wrap:wrap; gap:8px; margin-top:2px; }
+.level-preview .lp { font-size:11px; font-weight:600; padding:4px 10px; border-radius:99px; }
+.lp-critical { background:var(--red-bg); color:#991b1b; } .lp-high { background:var(--orange-bg); color:#9a3412; }
+.lp-medium { background:var(--yellow-bg); color:#78350f; } .lp-low { background:var(--blue-bg); color:#1e3a8a; }
+.settings-footer { display:flex; justify-content:flex-end; gap:10px; margin-top:20px; padding-top:18px; border-top:1px solid var(--border); }
+.switch { position:relative; display:inline-block; width:44px; height:24px; flex-shrink:0; }
+.switch input { opacity:0; width:0; height:0; }
+.slider { position:absolute; inset:0; background:#cbd5e1; border-radius:99px; cursor:pointer; transition:background .2s; }
+.slider::before { content:''; position:absolute; width:18px; height:18px; left:3px; top:3px; background:#fff; border-radius:50%; transition:transform .2s; box-shadow:0 1px 3px rgba(0,0,0,.25); }
+.switch input:checked + .slider { background:var(--green); }
+.switch input:checked + .slider::before { transform:translateX(20px); }
+.switch input:focus-visible + .slider { outline:2px solid var(--accent); outline-offset:2px; }
+.toast { position:fixed; bottom:24px; right:24px; background:#0B0D1B; color:#fff; padding:12px 18px; border-radius:12px; font-size:13px; font-weight:500; z-index:400; max-width:380px; box-shadow:0 12px 30px -8px rgba(95,1,251,.35); opacity:0; transform:translateY(10px); pointer-events:none; transition:opacity .2s, transform .2s; border-left:4px solid #5F01FB; }
+.toast.show { opacity:1; transform:none; }
+.toast.error { border-left-color:var(--red); } .toast.info { border-left-color:var(--blue); }
+
+/* ── Agent detail popup ── */
+.agent-pop-overlay { position:fixed; inset:0; background:rgba(15,23,42,.55); backdrop-filter:blur(3px); z-index:300; display:none; align-items:center; justify-content:center; padding:20px; }
+.agent-pop-overlay.show { display:flex; animation:popFade .18s ease; }
+.agent-pop { background:var(--surface); border-radius:20px; width:520px; max-width:100%; max-height:90vh; overflow:auto; border:1px solid var(--border); box-shadow:0 30px 60px rgba(0,0,0,.6), 0 0 0 1px rgba(95,1,251,.15); animation:popUp .22s cubic-bezier(.2,.9,.3,1.2); }
+@keyframes popFade { from{opacity:0;} to{opacity:1;} }
+@keyframes popUp { from{opacity:0; transform:translateY(14px) scale(.97);} to{opacity:1; transform:none;} }
+.pop-head { padding:24px 24px 18px; display:flex; gap:14px; align-items:center; border-bottom:1px solid var(--border); position:relative; }
+.pop-avatar { width:54px; height:54px; border-radius:14px; display:flex; align-items:center; justify-content:center; font-size:17px; font-weight:700; flex-shrink:0; }
+.pop-name { font-size:18px; font-weight:700; margin-bottom:4px; }
+.pop-close { position:absolute; right:16px; top:16px; width:30px; height:30px; border-radius:8px; border:1px solid var(--border); background:var(--surface2); color:var(--muted); font-size:16px; cursor:pointer; line-height:1; transition:all .15s; }
+.pop-close:hover { border-color:rgba(95,1,251,.4); color:#fff; }
+.pop-body { padding:20px 24px 24px; }
+.pop-stats { display:grid; grid-template-columns:repeat(3,1fr); gap:10px; margin-bottom:20px; }
+.pop-stat { background:var(--surface2); border:1px solid var(--border); border-radius:12px; padding:12px; text-align:center; }
+.pop-stat-val { font-size:20px; font-weight:700; line-height:1.1; }
+.pop-stat-lbl { font-size:10px; color:var(--muted); text-transform:uppercase; letter-spacing:.05em; margin-top:3px; }
+.pop-title { font-size:10px; font-weight:700; color:var(--muted); text-transform:uppercase; letter-spacing:.07em; margin-bottom:10px; }
+.pop-grid { display:grid; grid-template-columns:1fr 1fr; gap:10px 16px; margin-bottom:20px; }
+.pop-item-lbl { font-size:11px; color:var(--subtle); margin-bottom:2px; }
+.pop-item-val { font-size:13px; font-weight:600; color:var(--text); word-break:break-word; }
+.pop-item-val.mono { font-family:'JetBrains Mono',monospace; font-size:12px; }
+.pop-alert { display:flex; align-items:center; gap:10px; padding:9px 0; border-bottom:1px solid var(--border); font-size:12px; }
+.pop-alert:last-child { border-bottom:none; }
+.pop-alert-desc { flex:1; min-width:0; font-weight:500; white-space:nowrap; overflow:hidden; text-overflow:ellipsis; }
+.pop-alert-time { font-family:'JetBrains Mono',monospace; font-size:11px; color:var(--subtle); }
+
+/* ── Rules page ── */
+.rules-filter { display:flex; gap:8px; margin-bottom:16px; flex-wrap:wrap; }
+.filter-btn { padding:5px 14px; border-radius:99px; font-size:11px; font-weight:600; cursor:pointer; border:1px solid var(--border); background:var(--surface2); color:var(--muted); transition:all .2s; font-family:'Inter',sans-serif; }
+.filter-btn:hover { border-color:rgba(95,1,251,.5); color:#a78bfa; }
+.filter-btn.active { background:linear-gradient(135deg,rgba(95,1,251,.3),rgba(95,1,251,.15)); border-color:rgba(95,1,251,.5); color:#a78bfa; }
+.search-input { background:var(--surface2); border:1px solid var(--border); border-radius:10px; color:var(--text); padding:8px 14px; font-size:12px; outline:none; font-family:'Inter',sans-serif; width:260px; transition:all .2s; }
+.search-input:focus { border-color:rgba(95,1,251,.5); box-shadow:0 0 0 3px rgba(95,1,251,.1); }
+
+/* ── Alerts page ── */
+.alerts-kpi { display:grid; grid-template-columns:repeat(4,1fr); gap:12px; margin-bottom:20px; }
+@media(max-width:800px){.alerts-kpi{grid-template-columns:repeat(2,1fr);}}
+.mini-kpi { background:var(--surface); border:1px solid var(--border); border-radius:14px; padding:16px 18px; }
+.mini-kpi-label { font-size:10px; color:var(--muted); font-weight:600; margin-bottom:6px; text-transform:uppercase; letter-spacing:.08em; }
+.mini-kpi-value { font-size:24px; font-weight:700; font-family:'Space Grotesk',sans-serif; }
+
+/* ── Agent list in overview ── */
+.agent-list { display:flex; flex-direction:column; gap:12px; }
+.agent-row { display:flex; align-items:center; gap:10px; }
+.agent-row-avatar { width:32px; height:32px; border-radius:9px; display:flex; align-items:center; justify-content:center; font-size:12px; font-weight:700; flex-shrink:0; }
+.agent-row-info { flex:1; min-width:0; }
+.agent-row-name  { font-size:12px; font-weight:600; color:var(--text); white-space:nowrap; overflow:hidden; text-overflow:ellipsis; }
+.agent-row-count { font-size:11px; color:var(--muted); }
+.agent-bar-wrap { width:60px; flex-shrink:0; }
+.agent-bar-bg { height:4px; background:var(--bg); border-radius:99px; overflow:hidden; }
+.agent-bar-fill { height:100%; border-radius:99px; }
+
+/* ── Modal ── */
+.modal-overlay { display:none; position:fixed; inset:0; background:rgba(0,0,0,.7); backdrop-filter:blur(6px); z-index:200; align-items:center; justify-content:center; }
+.modal-overlay.show { display:flex; }
+.modal { background:var(--surface); border-radius:20px; padding:30px; width:480px; max-width:95vw; border:1px solid var(--border); box-shadow:0 30px 60px rgba(0,0,0,.5), 0 0 0 1px rgba(95,1,251,.1); }
+.modal-title { font-size:20px; font-weight:700; margin-bottom:6px; color:#fff; font-family:'Space Grotesk',sans-serif; }
+.modal-sub   { font-size:13px; color:var(--muted); margin-bottom:24px; }
+.modal-section { font-size:10px; font-weight:700; color:var(--muted); text-transform:uppercase; letter-spacing:.1em; margin-bottom:12px; margin-top:20px; }
+.modal-section:first-of-type { margin-top:0; }
+.field-row { display:grid; grid-template-columns:1fr 1fr; gap:12px; }
+.field { margin-bottom:14px; }
+.field label { display:block; font-size:10px; font-weight:700; color:var(--muted); margin-bottom:6px; text-transform:uppercase; letter-spacing:.06em; }
+.field input { width:100%; background:rgba(95,1,251,.06); border:1px solid var(--border); border-radius:10px; color:var(--text); padding:10px 14px; font-size:13px; outline:none; font-family:'Inter',sans-serif; transition:all .2s; }
+.field input:focus { border-color:rgba(95,1,251,.6); box-shadow:0 0 0 3px rgba(95,1,251,.12); }
+.modal-footer { display:flex; gap:10px; justify-content:flex-end; margin-top:24px; padding-top:20px; border-top:1px solid var(--border); }
+
+/* ── Misc ── */
+.spinner { display:inline-block; width:13px; height:13px; border:2px solid rgba(255,255,255,.3); border-top-color:#fff; border-radius:50%; animation:spin .6s linear infinite; }
+@keyframes spin { to { transform:rotate(360deg); } }
+.error-bar { background:var(--red-bg); border:1px solid rgba(239,68,68,.3); border-radius:12px; padding:12px 16px; color:#fca5a5; font-size:12px; margin-bottom:20px; display:flex; align-items:center; gap:8px; }
+.empty { text-align:center; padding:36px 16px; color:var(--subtle); font-size:12px; }
+.divider { height:1px; background:var(--border); margin:16px 0; }
+
+/* ── Modal (block / unblock) ── */
+.modal-overlay { position:fixed; inset:0; background:rgba(4,5,12,.72); backdrop-filter:blur(4px); display:none; align-items:center; justify-content:center; z-index:1000; }
+.modal-overlay.show { display:flex; animation:mfade .15s ease; }
+.modal { width:420px; max-width:92vw; background:var(--surface); border:1px solid var(--border); border-radius:16px; padding:24px; box-shadow:0 20px 50px rgba(0,0,0,.5),0 0 0 1px rgba(95,1,251,.08); animation:mpop .18s ease; }
+.modal-head { display:flex; align-items:center; gap:12px; margin-bottom:14px; }
+.modal-icon { width:38px; height:38px; border-radius:10px; display:flex; align-items:center; justify-content:center; font-size:17px; flex-shrink:0; background:var(--red-bg); color:var(--red); }
+.modal-icon.ok { background:var(--green-bg); color:var(--green); }
+.modal-title { font-family:'Space Grotesk',sans-serif; font-size:16px; font-weight:700; color:#fff; }
+.modal-sub { font-size:12px; color:var(--muted); margin-top:2px; }
+.modal-info { background:var(--surface2); border:1px solid var(--border); border-radius:10px; padding:10px 14px; margin-bottom:14px; font-size:12.5px; display:grid; grid-template-columns:auto 1fr; gap:6px 14px; }
+.modal-info span:nth-child(odd) { color:var(--muted); }
+.modal-info span:nth-child(even) { color:var(--text); font-family:monospace; }
+.modal-label { font-size:11px; color:var(--subtle); letter-spacing:.06em; text-transform:uppercase; margin-bottom:6px; display:block; }
+.modal-input { width:100%; background:var(--surface2); border:1px solid var(--border); border-radius:9px; padding:10px 12px; color:var(--text); font-family:'Inter',sans-serif; font-size:13px; outline:none; transition:border-color .2s, box-shadow .2s; }
+.modal-input:focus { border-color:rgba(95,1,251,.6); box-shadow:0 0 0 3px rgba(95,1,251,.18); }
+.modal-error { color:var(--red); font-size:11.5px; margin-top:6px; min-height:14px; }
+.modal-actions { display:flex; justify-content:flex-end; gap:10px; margin-top:18px; }
+/* ── Export report ── */
+.exp-grid { display:grid; grid-template-columns:1fr 1fr; gap:12px; margin-bottom:14px; }
+.exp-quick { display:flex; gap:6px; margin-bottom:14px; flex-wrap:wrap; }
+.exp-checks { display:flex; gap:14px; flex-wrap:wrap; margin-bottom:14px; font-size:12.5px; color:var(--text); }
+.exp-checks label { display:flex; align-items:center; gap:6px; cursor:pointer; }
+.exp-checks input { accent-color:#5F01FB; }
+.exp-format { display:flex; gap:8px; margin-bottom:4px; }
+.exp-format button { flex:1; }
+.exp-format button.active { background:linear-gradient(135deg,#5F01FB,#8b4dff); color:#fff; border-color:transparent; }
+.modal-input[type=datetime-local] { color-scheme:dark; font-size:12px; }
+
+.btn-danger { background:linear-gradient(135deg,#dc2626,#ef4444); color:#fff; box-shadow:0 2px 8px rgba(239,68,68,.25); }
+.btn-danger:hover { box-shadow:0 4px 14px rgba(239,68,68,.4); transform:translateY(-1px); }
+.btn-success { background:linear-gradient(135deg,#059669,#10b981); color:#fff; box-shadow:0 2px 8px rgba(16,185,129,.25); }
+.btn-success:hover { box-shadow:0 4px 14px rgba(16,185,129,.4); transform:translateY(-1px); }
+@keyframes mfade { from{opacity:0} to{opacity:1} }
+@keyframes mpop { from{opacity:0; transform:translateY(8px) scale(.98)} to{opacity:1; transform:none} }
+</style>
+</head>
+<body>
+
+<!-- ── Sidebar ── -->
+<aside class="sidebar">
+  <div class="sidebar-logo">
+    <div class="logo-mark"><svg viewBox="0 0 64 64" width="100%" height="100%" aria-label="HawkeyeSOC logo" role="img"><g transform="translate(-2.5 0)"><path d="M12 11 C23 11.5 30 19.5 30 32 L30 53 L22 53 L22 32 C22 22.5 18.5 15.5 12 11 Z" fill="#fff"/><path d="M41 13 L49 11 L49 43.5 C49 47.5 51 50.5 54.5 53 L46.5 53 C43 51 41 47.5 41 43 Z" fill="#fff"/><path d="M29 28.5 L42 28.5 L42 35.5 L29 35.5 Z" fill="#fff"/></g></svg></div>
+    <div>
+      <div class="logo-text">HawkeyeSOC</div>
+      <div class="logo-sub">Security Dashboard</div>
+    </div>
+  </div>
+  <nav class="sidebar-nav">
+    <div class="nav-label">Main</div>
+    <div class="nav-item active" onclick="navigate('overview',this)">
+      <span class="nav-icon">⊞</span> Overview
+    </div>
+    <div class="nav-item" onclick="navigate('alerts',this)">
+      <span class="nav-icon">▲</span> Alerts
+      <span class="nav-badge" id="nav-alert-count">–</span>
+    </div>
+    <div class="nav-item" onclick="navigate('mitigation',this)">
+      <span class="nav-icon">⛨</span> Mitigation
+    </div>
+    <div class="nav-item" onclick="navigate('agents',this)">
+      <span class="nav-icon">○</span> Agents
+    </div>
+    <div class="nav-item" onclick="navigate('rules',this)">
+      <span class="nav-icon">≡</span> Rules
+    </div>
+    <div class="nav-label" id="nav-admin-label" style="display:none">Admin</div>
+    <div class="nav-item" id="nav-loginlog" style="display:none" onclick="navigate('loginlog',this)">
+      <span class="nav-icon">⚿</span> Login Log
+    </div>
+  </nav>
+  <div class="sidebar-footer">
+    <div class="server-status">
+      <div class="server-status-label">Server status</div>
+      <div class="server-status-row">
+        <span class="status-dot offline" id="srv-dot"></span>
+        <span class="status-text" id="srv-text">Disconnected</span>
+      </div>
+      <div class="status-ip" id="srv-ip">–</div>
+    </div>
+    <div style="display:flex; align-items:center; justify-content:space-between; margin-top:10px; padding:0 2px;">
+      <span style="font-size:11px; color:var(--muted);">Signed in as <b style="color:var(--text);" id="analyst-name">analyst</b></span>
+      <span style="font-size:11px; color:var(--muted); cursor:pointer; text-decoration:underline;" onclick="disconnect()">Log out</span>
+    </div>
+  </div>
+</aside>
+
+<!-- ── Main ── -->
+<div class="main">
+  <header class="topbar">
+    <div class="topbar-left">
+      <div>
+        <div class="page-title" id="page-title">Security Overview</div>
+        <div class="page-sub" id="last-updated">Last updated: never</div>
+      </div>
+    </div>
+    <div class="topbar-right">
+      <div class="connected-pill" id="status-pill" style="display:none">Connected</div>
+      <select class="time-select" id="time-range" onchange="loadAll()">
+        <option value="1">Last 1 hour</option>
+        <option value="6">Last 6 hours</option>
+        <option value="24" selected>Last 24 hours</option>
+        <option value="168">Last 7 days</option>
+      </select>
+      <select class="time-select" id="auto-refresh" title="Auto refresh" onchange="setAutoRefresh(this.value)">
+        <option value="0">Auto refresh: Off</option>
+        <option value="15">Auto refresh: 15s</option>
+        <option value="30">Auto refresh: 30s</option>
+        <option value="60">Auto refresh: 1 min</option>
+      </select>
+      <button class="btn btn-primary" id="refresh-btn" onclick="loadAll()">↻ Refresh</button>
+    </div>
+  </header>
+
+  <!-- ── PAGE: Overview ── -->
+  <div class="page active" id="page-overview">
+    <div id="error-area"></div>
+    <div class="section-header"><span class="section-title">Threat summary</span></div>
+    <div class="kpi-grid">
+      <div class="kpi-card danger">
+        <div class="kpi-icon">⚠</div>
+        <div class="kpi-label" id="lbl-critical">Critical (≥ 15)</div>
+        <div class="kpi-value" id="kpi-critical">–</div>
+        <div class="kpi-sub">Immediate action needed</div>
+      </div>
+      <div class="kpi-card warning">
+        <div class="kpi-icon">▲</div>
+        <div class="kpi-label" id="lbl-high">High (12 – 14)</div>
+        <div class="kpi-value" id="kpi-high">–</div>
+        <div class="kpi-sub">Review required</div>
+      </div>
+      <div class="kpi-card caution">
+        <div class="kpi-icon">■</div>
+        <div class="kpi-label" id="lbl-medium">Medium (7 – 11)</div>
+        <div class="kpi-value" id="kpi-medium">–</div>
+        <div class="kpi-sub">Monitor closely</div>
+      </div>
+      <div class="kpi-card info">
+        <div class="kpi-icon">▼</div>
+        <div class="kpi-label">Low (1 – 6)</div>
+        <div class="kpi-value" id="kpi-low">–</div>
+        <div class="kpi-sub">Informational</div>
+      </div>
+      <div class="kpi-card success">
+        <div class="kpi-icon">●</div>
+        <div class="kpi-label">Active agents</div>
+        <div class="kpi-value" id="kpi-agents">–</div>
+        <div class="kpi-sub">Online now</div>
+      </div>
+      <div class="kpi-card info">
+        <div class="kpi-icon">○</div>
+        <div class="kpi-label">Total alerts</div>
+        <div class="kpi-value" id="kpi-total">–</div>
+        <div class="kpi-sub">In selected period</div>
+      </div>
+    </div>
+    <div class="grid21">
+      <div class="card">
+        <div class="card-header"><div><div class="card-title">Alert timeline</div><div class="card-sub">Alerts grouped by hour</div></div></div>
+        <div class="chart-wrap"><canvas id="timeline-chart"></canvas></div>
+      </div>
+      <div class="card">
+        <div class="card-header"><div><div class="card-title">Severity breakdown</div><div class="card-sub">Distribution by level</div></div></div>
+        <div class="chart-wrap"><canvas id="donut-chart"></canvas></div>
+      </div>
+    </div>
+    <div class="grid2">
+      <div class="card">
+        <div class="card-header"><div class="card-title">Alerts by level</div></div>
+        <div class="chart-wrap"><canvas id="level-chart"></canvas></div>
+      </div>
+      <div class="card">
+        <div class="card-header"><div class="card-title">Top rule categories</div></div>
+        <div class="chart-wrap"><canvas id="rule-chart"></canvas></div>
+      </div>
+    </div>
+    <div class="grid31">
+      <div class="card">
+        <div class="card-header"><div><div class="card-title">Recent high-severity alerts</div><div class="card-sub" id="sub-high-overview">Level 12 and above</div></div></div>
+        <div style="overflow-x:auto">
+          <table class="data-table">
+            <thead><tr><th>Time</th><th>Level</th><th>Agent</th><th>Rule ID</th><th>Description</th></tr></thead>
+            <tbody id="alert-tbody"><tr><td colspan="5"><div class="empty">Loading alerts...</div></td></tr></tbody>
+          </table>
+        </div>
+      </div>
+      <div class="card">
+        <div class="card-header"><div class="card-title">Top agents by alerts</div></div>
+        <div class="agent-list" id="agent-list"><div class="empty">Loading...</div></div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ── PAGE: Alerts ── -->
+  <div class="page" id="page-alerts">
+    <div class="alerts-kpi">
+      <div class="mini-kpi"><div class="mini-kpi-label">Critical</div><div class="mini-kpi-value" style="color:var(--red)" id="al-critical">–</div></div>
+      <div class="mini-kpi"><div class="mini-kpi-label">High</div><div class="mini-kpi-value" style="color:var(--orange)" id="al-high">–</div></div>
+      <div class="mini-kpi"><div class="mini-kpi-label">Medium</div><div class="mini-kpi-value" style="color:var(--yellow)" id="al-medium">–</div></div>
+      <div class="mini-kpi"><div class="mini-kpi-label">Low</div><div class="mini-kpi-value" style="color:#a78bfa" id="al-low">–</div></div>
+    </div>
+    <div class="card" style="margin-bottom:16px">
+      <div class="card-header" style="margin-bottom:14px">
+        <div><div class="card-title">Filter alerts</div><div class="card-sub" id="al-sub">Showing all severity levels</div></div>
+        <div style="display:flex;gap:10px;align-items:center">
+          <input class="search-input" id="alert-search" placeholder="Search description..." oninput="filterAlerts()"/>
+          <button class="btn btn-primary" onclick="openExport()">&#8681; Export report</button>
+        </div>
+      </div>
+      <div class="rules-filter" style="margin-bottom:0">
+        <button class="filter-btn active" onclick="setAlertFilter('all',this)">All</button>
+        <button class="filter-btn" onclick="setAlertFilter('critical',this)">Critical</button>
+        <button class="filter-btn" onclick="setAlertFilter('high',this)">High</button>
+        <button class="filter-btn" onclick="setAlertFilter('medium',this)">Medium</button>
+        <button class="filter-btn" onclick="setAlertFilter('low',this)">Low</button>
+      </div>
+    </div>
+
+    <div class="card alert-group priority" id="al-critical-card">
+      <div class="card-header">
+        <div style="display:flex;align-items:center;gap:12px">
+          <div class="group-icon">⚠</div>
+          <div><div class="card-title">Critical alerts</div><div class="card-sub">Level 15 and above · immediate action</div></div>
+        </div>
+        <span class="group-count" id="al-critical-count">0</span>
+      </div>
+      <div style="overflow-x:auto">
+        <table class="data-table full">
+          <thead><tr><th>Time</th><th>Agent</th><th>Rule ID</th><th>Description</th><th>Category</th><th>Action</th></tr></thead>
+          <tbody id="alerts-critical-tbody"><tr><td colspan="6"><div class="empty">Loading...</div></td></tr></tbody>
+        </table>
+      </div>
+    </div>
+
+    <div class="card alert-group" style="margin-top:16px;border-color:rgba(249,115,22,.25)" id="al-high-card">
+      <div class="card-header">
+        <div style="display:flex;align-items:center;gap:12px">
+          <div class="group-icon" style="background:var(--orange-bg);color:var(--orange)">▲</div>
+          <div><div class="card-title">High alerts</div><div class="card-sub">Level 12 – 14 · review required</div></div>
+        </div>
+        <span class="group-count" style="background:var(--orange-bg);color:var(--orange);border:1px solid rgba(249,115,22,.2)" id="al-high-count">0</span>
+      </div>
+      <div style="overflow-x:auto">
+        <table class="data-table full">
+          <thead><tr><th>Time</th><th>Agent</th><th>Rule ID</th><th>Description</th><th>Category</th><th>Action</th></tr></thead>
+          <tbody id="alerts-high-tbody"><tr><td colspan="6"><div class="empty">Loading...</div></td></tr></tbody>
+        </table>
+      </div>
+    </div>
+
+    <div class="card alert-group medium" id="al-medium-card" style="margin-top:16px">
+      <div class="card-header">
+        <div style="display:flex;align-items:center;gap:12px">
+          <div class="group-icon">■</div>
+          <div><div class="card-title">Medium alerts</div><div class="card-sub">Level 7 – 11 · monitor</div></div>
+        </div>
+        <span class="group-count" id="al-medium-count">0</span>
+      </div>
+      <div style="overflow-x:auto">
+        <table class="data-table full">
+          <thead><tr><th>Time</th><th>Agent</th><th>Rule ID</th><th>Description</th><th>Category</th><th>Action</th></tr></thead>
+          <tbody id="alerts-medium-tbody"><tr><td colspan="6"><div class="empty">Loading...</div></td></tr></tbody>
+        </table>
+      </div>
+    </div>
+
+    <div class="card alert-group low" id="al-low-card" style="margin-top:16px">
+      <div class="card-header">
+        <div style="display:flex;align-items:center;gap:12px">
+          <div class="group-icon">▼</div>
+          <div><div class="card-title">Low alerts</div><div class="card-sub">Level 1 – 6 · informational</div></div>
+        </div>
+        <span class="group-count" id="al-low-count">0</span>
+      </div>
+      <div style="overflow-x:auto">
+        <table class="data-table full">
+          <thead><tr><th>Time</th><th>Agent</th><th>Rule ID</th><th>Description</th><th>Category</th><th>Action</th></tr></thead>
+          <tbody id="alerts-low-tbody"><tr><td colspan="6"><div class="empty">Loading...</div></td></tr></tbody>
+        </table>
+      </div>
+    </div>
+  </div>
+
+  <!-- ── PAGE: Mitigation ── -->
+  <div class="page" id="page-mitigation">
+    <div class="card" id="blocked-card">
+      <div class="card-header">
+        <div style="display:flex;align-items:center;gap:12px">
+          <div class="group-icon">⛔</div>
+          <div><div class="card-title">Blocked IPs</div><div class="card-sub">Manual blocks from this dashboard</div></div>
+        </div>
+        <span class="group-count" id="blocked-count">0</span>
+      </div>
+      <div style="overflow-x:auto">
+        <table class="data-table full">
+          <thead id="blocked-thead"></thead>
+          <tbody id="blocked-tbody"><tr><td><div class="empty">Loading...</div></td></tr></tbody>
+        </table>
+      </div>
+    </div>
+    <div class="card" id="quarantine-card" style="margin-top:16px">
+      <div class="card-header">
+        <div style="display:flex;align-items:center;gap:12px">
+          <div class="group-icon" style="background:var(--green-bg);color:var(--green)">⛨</div>
+          <div><div class="card-title">Quarantined files</div><div class="card-sub">Malware moved out of /tmp by Active Response · last 30 days</div></div>
+        </div>
+        <span class="group-count" style="background:var(--green-bg);color:var(--green);border:1px solid rgba(16,185,129,.2)" id="quarantine-count">0</span>
+      </div>
+      <div style="overflow-x:auto">
+        <table class="data-table full">
+          <thead id="quarantine-thead"></thead>
+          <tbody id="quarantine-tbody"><tr><td><div class="empty">Loading...</div></td></tr></tbody>
+        </table>
+      </div>
+    </div>
+  </div>
+
+  <!-- ── PAGE: Agents ── -->
+  <div class="page" id="page-agents">
+    <div class="section-header">
+      <span class="section-title">Connected agents</span>
+      <span class="badge badge-green"><span class="badge-dot"></span><span id="agents-online-count">0 online</span></span>
+    </div>
+    <div class="agent-grid" id="agents-grid"><div class="empty">Loading agents...</div></div>
+    <div class="card">
+      <div class="card-header"><div><div class="card-title">Agent alert activity</div><div class="card-sub">Alerts per agent in selected period</div></div></div>
+      <div class="activity-list" id="agent-activity"></div>
+    </div>
+  </div>
+
+  <!-- ── PAGE: Login Log (admin only) ── -->
+  <div class="page" id="page-loginlog">
+    <div class="alerts-kpi">
+      <div class="mini-kpi"><div class="mini-kpi-label">Total logins</div><div class="mini-kpi-value" id="ll-total">–</div></div>
+      <div class="mini-kpi"><div class="mini-kpi-label">Successful</div><div class="mini-kpi-value" style="color:var(--green)" id="ll-ok">–</div></div>
+      <div class="mini-kpi"><div class="mini-kpi-label">Failed</div><div class="mini-kpi-value" style="color:var(--red)" id="ll-fail">–</div></div>
+      <div class="mini-kpi"><div class="mini-kpi-label">Unique IPs</div><div class="mini-kpi-value" style="color:#a78bfa" id="ll-ips">–</div></div>
+    </div>
+    <div class="card">
+      <div class="card-header" style="margin-bottom:14px">
+        <div><div class="card-title">Dashboard login history</div><div class="card-sub" id="ll-sub">Last 500 login attempts · admins only</div></div>
+        <input class="search-input" id="ll-search" placeholder="Search user or IP..." oninput="renderLoginLog()"/>
+      </div>
+      <div class="rules-filter" style="margin-bottom:14px">
+        <button class="filter-btn active" onclick="setLoginFilter('all',this)">All</button>
+        <button class="filter-btn" onclick="setLoginFilter('ok',this)">Successful</button>
+        <button class="filter-btn" onclick="setLoginFilter('fail',this)">Failed</button>
+      </div>
+      <div style="overflow-x:auto">
+        <table class="data-table full">
+          <thead><tr><th>Time</th><th>Username</th><th>IP address</th><th>Result</th></tr></thead>
+          <tbody id="ll-tbody"><tr><td colspan="4"><div class="empty">Loading...</div></td></tr></tbody>
+        </table>
+      </div>
+    </div>
+  </div>
+
+  <!-- ── PAGE: Rules ── -->
+  <div class="page" id="page-rules">
+    <div class="card">
+      <div class="card-header">
+        <div><div class="card-title">Triggered rules</div><div class="card-sub">Rules that fired in the selected period</div></div>
+        <input class="search-input" id="rules-search" placeholder="Search rules..." oninput="filterRules()"/>
+      </div>
+      <div class="rules-filter" id="rules-level-filter">
+        <button class="filter-btn active" onclick="setRuleFilter('all',this)">All levels</button>
+        <button class="filter-btn" id="rf-critical" onclick="setRuleFilter('critical',this)">Critical (15+)</button>
+        <button class="filter-btn" id="rf-high" onclick="setRuleFilter('high',this)">High (12–14)</button>
+        <button class="filter-btn" id="rf-medium" onclick="setRuleFilter('medium',this)">Medium (7–11)</button>
+        <button class="filter-btn" id="rf-low" onclick="setRuleFilter('low',this)">Low (&lt;7)</button>
+      </div>
+      <div style="overflow-x:auto">
+        <table class="data-table full">
+          <thead><tr><th>#</th><th>Rule ID</th><th>Description</th><th>Hits</th><th>Agent</th></tr></thead>
+          <tbody id="rules-tbody"><tr><td colspan="5"><div class="empty">Loading rules...</div></td></tr></tbody>
+        </table>
+      </div>
+    </div>
+  </div>
+
+
+
+</div><!-- end .main -->
+
+<div class="toast" id="toast"></div>
+
+<!-- ── Agent detail popup ── -->
+<div class="agent-pop-overlay" id="agent-pop-overlay" onclick="if(event.target===this)closeAgentPop()">
+  <div class="agent-pop" id="agent-pop" role="dialog" aria-modal="true"></div>
+</div>
+
+<script>
+// ── State ──────────────────────────────────────────────────────────────────
+let CFG = (() => {
+  try {
+    const raw = sessionStorage.getItem('hawkeye-cfg');
+    if (raw) return { demo:true, ...JSON.parse(raw), wazuhUrl:'', osUrl:'' };
+  } catch(e) {}
+  return { wazuhUrl:'', osUrl:'', demo:true };
+})();
+let JWT = null;
+let charts = {};
+let STATE = {
+  allAlerts: [],       // raw alert hits from OS
+  allAgents: [],       // from Wazuh API
+  ruleRows: [],        // flattened rule data
+  agentAlertCounts: [], // [name, count]
+  alertFilter: 'all',
+  ruleFilter: 'all',
+};
+let currentPage = 'overview';
+
+// ── Settings (saved in this browser) ───────────────────────────────────────
+const SETTINGS_KEY = 'hawkeye-settings';
+const DEFAULT_SETTINGS = {
+  email:   { enabled:false, to:'', from:'', host:'', port:'587', critical:true, high:true },
+  levels:  { critical:15, high:12, medium:7 },
+  refresh: { interval:0, range:'24' }
+};
+let TH = { critical:15, high:12, medium:7 };   // level thresholds used everywhere
+let SET = loadSettings();
+let refreshTimer = null;
+
+function cloneDefaults() { return JSON.parse(JSON.stringify(DEFAULT_SETTINGS)); }
+function loadSettings() {
+  try {
+    const raw = localStorage.getItem(SETTINGS_KEY);
+    if (raw) { const o = JSON.parse(raw);
+      return { email:{...DEFAULT_SETTINGS.email,...o.email}, levels:{...DEFAULT_SETTINGS.levels,...o.levels}, refresh:{...DEFAULT_SETTINGS.refresh,...o.refresh} }; }
+  } catch(e) {}
+  return cloneDefaults();
+}
+function persistSettings() { try { localStorage.setItem(SETTINGS_KEY, JSON.stringify(SET)); } catch(e) {} }
+
+// ── Navigation ─────────────────────────────────────────────────────────────
+function navigate(page, el) {
+  const prev = currentPage;
+  document.querySelectorAll('.nav-item').forEach(n => n.classList.remove('active'));
+  el.classList.add('active');
+  document.querySelectorAll('.page').forEach(p => p.classList.remove('active'));
+  document.getElementById('page-' + page).classList.add('active');
+  currentPage = page;
+  const titles = { overview:'Security Overview', alerts:'Alerts', mitigation:'Mitigation', agents:'Agents', rules:'Rules', loginlog:'Login Log' };
+  document.getElementById('page-title').textContent = titles[page];
+  if (page === 'alerts') renderAlertsPage();
+  if (page === 'mitigation') { loadBlocks(); loadQuarantine(); }
+  if (page === 'agents') renderAgentsPage();
+  if (page === 'rules')  renderRulesPage();
+  if (page === 'loginlog') loadLoginLog();
+}
+
+// ── Login log (admin only) ─────────────────────────────────────────────────
+// The sidebar link is only shown to admins. The server also refuses
+// /api/login-log for analysts (403), so hiding the link is not the only guard.
+let LOGIN_ROWS = [], LOGIN_FILTER = 'all';
+fetch('/api/me', { credentials:'same-origin' }).then(r => r.ok ? r.json() : null).then(me => {
+  if (me && me.role === 'admin') {
+    document.getElementById('nav-admin-label').style.display = '';
+    document.getElementById('nav-loginlog').style.display = '';
+  }
+}).catch(() => {});
+
+async function loadLoginLog() {
+  const tbody = document.getElementById('ll-tbody');
+  try {
+    const r = await fetch('/api/login-log', { credentials:'same-origin' });
+    if (r.status === 403) { tbody.innerHTML = '<tr><td colspan="4"><div class="empty">Admins only.</div></td></tr>'; return; }
+    LOGIN_ROWS = await r.json();
+  } catch(e) { tbody.innerHTML = '<tr><td colspan="4"><div class="empty">Cannot reach the server.</div></td></tr>'; return; }
+  const ok = LOGIN_ROWS.filter(x => x.success).length;
+  document.getElementById('ll-total').textContent = LOGIN_ROWS.length;
+  document.getElementById('ll-ok').textContent = ok;
+  document.getElementById('ll-fail').textContent = LOGIN_ROWS.length - ok;
+  document.getElementById('ll-ips').textContent = new Set(LOGIN_ROWS.map(x => x.ip)).size;
+  renderLoginLog();
+}
+
+function setLoginFilter(f, el) {
+  LOGIN_FILTER = f;
+  document.querySelectorAll('#page-loginlog .filter-btn').forEach(b => b.classList.remove('active'));
+  el.classList.add('active');
+  renderLoginLog();
+}
+
+function renderLoginLog() {
+  const q = (document.getElementById('ll-search').value || '').toLowerCase();
+  const rows = LOGIN_ROWS.filter(x =>
+    (LOGIN_FILTER === 'all' || (LOGIN_FILTER === 'ok') === !!x.success) &&
+    (!q || String(x.username||'').toLowerCase().includes(q) || String(x.ip||'').includes(q)));
+  const tbody = document.getElementById('ll-tbody');
+  if (!rows.length) { tbody.innerHTML = '<tr><td colspan="4"><div class="empty">No login attempts found.</div></td></tr>'; return; }
+  tbody.innerHTML = rows.map(x => {
+    const t = String(x.time||'').replace('T',' ').slice(0,19);
+    const res = x.success
+      ? '<span class="badge badge-green" style="color:var(--green)"><span class="badge-dot"></span>Success</span>'
+      : '<span class="badge badge-red" style="color:var(--red)"><span class="badge-dot"></span>Failed</span>';
+    return `<tr><td style="font-family:'JetBrains Mono',monospace;font-size:11.5px;color:var(--subtle)">${esc(t)}</td>
+      <td>${esc(x.username)}</td>
+      <td style="font-family:'JetBrains Mono',monospace;font-size:11.5px">${esc(x.ip)}</td><td>${res}</td></tr>`;
+  }).join('');
+}
+
+// ── Config / connection ─────────────────────────────────────────────────────
+async function disconnect() {
+  try { await fetch('/api/logout', { method:'POST', credentials:'same-origin' }); } catch(e) {}
+  sessionStorage.clear();
+  window.location.href = '/login.html';
+}
+document.getElementById('analyst-name').textContent = sessionStorage.getItem('hawkeye-analyst') || 'analyst';
+
+// ── Charts ─────────────────────────────────────────────────────────────────
+function dc(id) { if (charts[id]) { charts[id].destroy(); delete charts[id]; } }
+
+// ── Load ───────────────────────────────────────────────────────────────────
+async function loadAll() {
+  const btn = document.getElementById('refresh-btn');
+  btn.innerHTML = '<span class="spinner"></span>';
+  btn.disabled = true;
+  document.getElementById('error-area').innerHTML = '';
+  try {
+    const hours = +document.getElementById('time-range').value;
+    if (CFG.demo) { await loadDemo(hours); setStatus(false); }
+    else          { await loadLive(hours); setStatus(true);  }
+    document.getElementById('last-updated').textContent = 'Last updated: ' + new Date().toLocaleTimeString();
+    if (currentPage !== 'overview') navigate(currentPage, document.querySelector('.nav-item.active'));
+  } catch(e) { showError(e.message); }
+  finally { btn.innerHTML = '↻ Refresh'; btn.disabled = false; }
+}
+
+function setStatus(connected) {
+  document.getElementById('srv-dot').className = 'status-dot' + (connected ? '' : ' offline');
+  document.getElementById('srv-text').textContent = connected ? 'Connected' : 'Demo mode';
+  document.getElementById('status-pill').style.display = connected ? 'flex' : 'none';
+  document.getElementById('srv-ip').textContent = connected ? (CFG.wazuhUrl || location.host) : 'No server';
+}
+
+// ── Demo data ──────────────────────────────────────────────────────────────
+function genDemo() {
+  const now = Date.now();
+  const rules = ['SSH brute force attempt','Windows login failure','Rootkit detected','File integrity change','Web attack detected',
+    'Privilege escalation','Malware detected','Port scan detected','Config change','Process anomaly','Authentication success',
+    'New user created','Firewall rule changed','Package installed','Service started'];
+  const ruleIds = [5763,60122,510,550,31101,5501,510,40101,550,5402,5715,5902,5140,2901,5400];
+  const agents = ['ubuntuserver','DESKTOP-QG27IIO','agent'];
+  const os = ['Ubuntu 22.04','Windows 10','Ubuntu 22.04'];
+  const out = [];
+  for (let i = 0; i < 300; i++) {
+    const ts = now - Math.random() * 86400000;
+    const ri = Math.floor(Math.random() * rules.length);
+    const ai = Math.floor(Math.random() * agents.length);
+    const level = Math.random()<.04?15:Math.random()<.12?12+Math.floor(Math.random()*3):Math.random()<.40?7+Math.floor(Math.random()*5):1+Math.floor(Math.random()*6);
+    out.push({ '@timestamp': new Date(ts).toISOString(), timestamp: new Date(ts).toISOString(),
+      rule: { level, description: rules[ri], id: ruleIds[ri] },
+      agent: { name: agents[ai], id: String(ai).padStart(3,'0') },
+      _os: os[ai] });
+  }
+  return out.sort((a,b)=>new Date(b['@timestamp'])-new Date(a['@timestamp']));
+}
+
+async function loadDemo(hours) {
+  const all = genDemo();
+  const cutoff = Date.now() - hours * 3600000;
+  const filtered = all.filter(a => new Date(a['@timestamp']).getTime() > cutoff);
+  STATE.allAlerts = filtered;
+
+  // agents
+  STATE.allAgents = [
+    { id:'001', name:'ubuntuserver', ip:'192.168.56.20', status:'active', os:'Ubuntu 22.04 LTS', version:'4.7.5' },
+    { id:'003', name:'DESKTOP-QG27IIO', ip:'192.168.56.40', status:'active', os:'Windows 10 Home', version:'4.7.5' },
+    { id:'000', name:'agent', ip:'127.0.0.1', status:'active', os:'Ubuntu 22.04 LTS', version:'4.7.5' },
+  ];
+
+  const critical = filtered.filter(a=>a.rule.level>=TH.critical).length;
+  const high     = filtered.filter(a=>a.rule.level>=TH.high&&a.rule.level<TH.critical).length;
+  const medium   = filtered.filter(a=>a.rule.level>=TH.medium&&a.rule.level<TH.high).length;
+  const low      = filtered.filter(a=>a.rule.level<TH.medium).length;
+  setKPIs(critical, high, medium, filtered.length, STATE.allAgents.filter(a=>a.status==='active').length, low);
+
+  buildTimeline(filtered, hours);
+  renderDonut(critical, high, medium, low);
+  buildLevelChart(filtered);
+  buildRuleChart(filtered);
+  renderAlertTableOverview(filtered.filter(a=>a.rule.level>=TH.high).slice(0,15));
+
+  const ac = {};
+  filtered.forEach(a=>{ ac[a.agent.name]=(ac[a.agent.name]||0)+1; });
+  STATE.agentAlertCounts = Object.entries(ac).sort((a,b)=>b[1]-a[1]).slice(0,6);
+  renderAgentListOverview(STATE.agentAlertCounts);
+
+  // rules
+  const ruleMap = {};
+  filtered.forEach(a=>{
+    const k = a.rule.id;
+    if (!ruleMap[k]) ruleMap[k] = { id:a.rule.id, level:a.rule.level, desc:a.rule.description, count:0, agents:new Set() };
+    ruleMap[k].count++;
+    ruleMap[k].agents.add(a.agent.name);
+  });
+  STATE.ruleRows = Object.values(ruleMap).sort((a,b)=>b.count-a.count);
+}
+
+async function loadLive(hours) {
+  JWT = null;
+  const [agentsResp, alertResp, allHits] = await Promise.all([
+    fetch(`${CFG.wazuhUrl}/api/agents`).then(r=>r.json()),
+    osSearch({...buildOsQuery(hours), size:0}),   // counts and charts only
+    fetchAllAlerts(hours)                          // every alert in the time range
+  ]);
+
+  STATE.allAgents = (agentsResp?.data?.affected_items || []).map(a => ({
+  id:      a.id,
+  name:    a.name,
+  ip:      a.ip || '–',
+  status:  a.status,
+  os:      a.os?.name || a.os?.platform || 'Unknown',
+  version: a.version || '–'
+}));
+  const agentCount = agentsResp?.data?.total_affected_items ?? 0;
+  const hits = allHits.map(h => h._source);
+  STATE.allAlerts = hits;
+
+  const aggs = alertResp.aggregations || {};
+  const totalHits = alertResp.hits?.total?.value ?? 0;
+  const byLevel = {};
+  (aggs.by_level?.buckets||[]).forEach(b=>{byLevel[b.key]=b.doc_count;});
+  const critical = Object.entries(byLevel).filter(([l])=>+l>=TH.critical).reduce((s,[,c])=>s+c,0);
+  const high     = Object.entries(byLevel).filter(([l])=>+l>=TH.high&&+l<TH.critical).reduce((s,[,c])=>s+c,0);
+  const medium   = Object.entries(byLevel).filter(([l])=>+l>=TH.medium&&+l<TH.high).reduce((s,[,c])=>s+c,0);
+  const low      = Object.entries(byLevel).filter(([l])=>+l<TH.medium).reduce((s,[,c])=>s+c,0);
+  setKPIs(critical, high, medium, totalHits, agentCount, low);
+
+  const tlBuckets = aggs.over_time?.buckets||[];
+  const tlLabels = tlBuckets.map(b=>new Date(b.key_as_string).toLocaleTimeString([],{hour:'2-digit',minute:'2-digit'}));
+  const tlData = tlBuckets.map(b=>({
+    critical:b.critical?.doc_count||0, high:b.high?.doc_count||0, medium:b.medium?.doc_count||0,
+    low:b.doc_count-(b.critical?.doc_count||0)-(b.high?.doc_count||0)-(b.medium?.doc_count||0)
+  }));
+  renderTimeline(tlLabels, tlData);
+  renderDonut(critical, high, medium, low);
+
+  const levelBuckets = (aggs.by_level?.buckets||[]).sort((a,b)=>a.key-b.key);
+  renderLevelChart(levelBuckets.map(b=>'L'+b.key), levelBuckets.map(b=>b.doc_count));
+  const ruleBuckets = (aggs.by_rule?.buckets||[]).slice(0,8);
+  renderRuleChart(ruleBuckets.map(b=>b.key), ruleBuckets.map(b=>b.doc_count));
+  renderAlertTableOverview(hits.filter(a=>a.rule?.level>=TH.high).slice(0,15));
+
+  const agentBuckets = (aggs.by_agent?.buckets||[]).slice(0,6);
+  STATE.agentAlertCounts = agentBuckets.map(b=>[b.key,b.doc_count]);
+  renderAgentListOverview(STATE.agentAlertCounts);
+
+  // rules
+  const ruleMap = {};
+  hits.forEach(a=>{
+    const k = a.rule?.id;
+    if (!k) return;
+    if (!ruleMap[k]) ruleMap[k]={id:a.rule.id,level:a.rule.level,desc:a.rule.description,count:0,agents:new Set()};
+    ruleMap[k].count++;
+    ruleMap[k].agents.add(a.agent?.name||'unknown');
+  });
+  STATE.ruleRows = Object.values(ruleMap).sort((a,b)=>b.count-a.count);
+}
+
+function setKPIs(c,h,m,t,ag,l) {
+  l = l || 0;
+  document.getElementById('kpi-critical').textContent=c;
+  document.getElementById('kpi-high').textContent=h;
+  document.getElementById('kpi-medium').textContent=m;
+  document.getElementById('kpi-low').textContent=l;
+  document.getElementById('kpi-total').textContent=t;
+  document.getElementById('kpi-agents').textContent=ag;
+  document.getElementById('nav-alert-count').textContent=c+h||'0';
+  document.getElementById('al-critical').textContent=c;
+  document.getElementById('al-high').textContent=h;
+  document.getElementById('al-medium').textContent=m;
+  document.getElementById('al-low').textContent=l;
+}
+
+// time range, minus HawkEye's own mitigation confirm alerts (rules 100020/100021)
+function alertsQuery(hours) {
+  return { bool:{
+    filter:[{range:{'@timestamp':{gte:`now-${hours}h/h`,lte:'now'}}}],
+    must_not:[{terms:{'rule.groups':['hawkeye_mitigation']}}] } };
+}
+
+function buildOsQuery(hours) {
+  return {
+    size:200, track_total_hits:true, sort:[{'@timestamp':{order:'desc'}}],
+    query:alertsQuery(hours),
+    aggs:{
+      by_level:{terms:{field:'rule.level',size:20}},
+      by_agent:{terms:{field:'agent.name',size:20}},
+      by_rule:{terms:{field:'rule.description.keyword',size:20}},
+      over_time:{date_histogram:{field:'@timestamp',calendar_interval:'1h'},aggs:{
+        critical:{filter:{range:{'rule.level':{gte:TH.critical}}}},
+        high:{filter:{range:{'rule.level':{gte:TH.high,lt:TH.critical}}}},
+        medium:{filter:{range:{'rule.level':{gte:TH.medium,lt:TH.high}}}},
+      }}
+    }
+  };
+}
+
+function osSearch(body) {
+  return fetch(`${CFG.osUrl}/api/search`,{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify(body)}).then(r=>r.json());
+}
+
+// Load EVERY alert in the time range, 1000 at a time (no 200 limit)
+async function fetchAllAlerts(hours) {
+  const PAGE = 1000;
+  const all = [];
+  let after = null;
+  while (true) {
+    const body = {
+      size: PAGE,
+      track_total_hits: false,
+      sort: [{'@timestamp':{order:'desc'}}, {'id':{order:'desc'}}],
+      query: alertsQuery(hours)
+    };
+    if (after) body.search_after = after;
+    const r = await osSearch(body);
+    const page = r.hits?.hits || [];
+    all.push(...page);
+    if (page.length < PAGE) break;       // last page reached
+    after = page[page.length-1].sort;    // continue after the last alert
+  }
+  return all;
+}
+
+// ── Level helpers ──────────────────────────────────────────────────────────
+function lvlClass(n){if(n>=TH.critical)return'lvl-critical';if(n>=TH.high)return'lvl-high';if(n>=TH.medium)return'lvl-medium';return'lvl-low';}
+function lvlCategory(n){if(n>=TH.critical)return'critical';if(n>=TH.high)return'high';if(n>=TH.medium)return'medium';return'low';}
+
+// ── Overview renders ───────────────────────────────────────────────────────
+function renderAlertTableOverview(alerts) {
+  const tbody = document.getElementById('alert-tbody');
+  if (!alerts.length){tbody.innerHTML='<tr><td colspan="5"><div class="empty">No high-severity alerts in this period.</div></td></tr>';return;}
+  tbody.innerHTML = alerts.map(a=>{
+    const ts = new Date(a['@timestamp']||a.timestamp).toLocaleTimeString([],{hour:'2-digit',minute:'2-digit',second:'2-digit'});
+    const lvl = a.rule?.level??'?';
+    return `<tr><td><span class="time-tag">${ts}</span></td><td><span class="lvl ${lvlClass(+lvl)}">${lvl}</span></td>
+      <td><span class="agent-tag">${a.agent?.name??'unknown'}</span></td>
+      <td><span class="time-tag">${a.rule?.id??'–'}</span></td>
+      <td><span class="rule-desc">${(a.rule?.description??'Unknown').substring(0,55)}</span></td></tr>`;
+  }).join('');
+}
+
+function renderAgentListOverview(agents) {
+  const colors=['#3b82f6','#10b981','#f97316','#ef4444','#8b5cf6','#f59e0b'];
+  const initials=n=>n.split(/[-_]/)[0].substring(0,2).toUpperCase();
+  const list=document.getElementById('agent-list');
+  if(!agents.length){list.innerHTML='<div class="empty">No agent data.</div>';return;}
+  const max=Math.max(...agents.map(([,c])=>c),1);
+  list.innerHTML=agents.map(([name,count],i)=>`
+    <div class="agent-row">
+      <div class="agent-row-avatar" style="background:${colors[i%colors.length]}20;color:${colors[i%colors.length]}">${initials(name)}</div>
+      <div class="agent-row-info"><div class="agent-row-name">${name}</div><div class="agent-row-count">${count} alerts</div></div>
+      <div class="agent-bar-wrap"><div class="agent-bar-bg"><div class="agent-bar-fill" style="width:${Math.round(count/max*100)}%;background:${colors[i%colors.length]}"></div></div></div>
+    </div>`).join('');
+}
+
+// ── ALERTS PAGE ────────────────────────────────────────────────────────────
+let alertFilterLevel = 'all';
+
+function setAlertFilter(f, btn) {
+  alertFilterLevel = f;
+  document.querySelectorAll('#page-alerts .filter-btn').forEach(b=>b.classList.remove('active'));
+  btn.classList.add('active');
+  filterAlerts();
+}
+
+function filterAlerts() {
+  const search = (document.getElementById('alert-search').value||'').toLowerCase();
+  let data = STATE.allAlerts;
+  if (search) data = data.filter(a => (a.rule?.description||'').toLowerCase().includes(search));
+  const f = alertFilterLevel;
+  const critical = data.filter(a => { const l=a.rule?.level??0; return l>=TH.critical                    && (f==='all'||f==='critical'); });
+  const high     = data.filter(a => { const l=a.rule?.level??0; return l>=TH.high&&l<TH.critical           && (f==='all'||f==='high'); });
+  const medium   = data.filter(a => { const l=a.rule?.level??0; return l>=TH.medium&&l<TH.high             && (f==='all'||f==='medium'); });
+  const low      = data.filter(a => { const l=a.rule?.level??0; return l<TH.medium                         && (f==='all'||f==='low'); });
+  document.getElementById('al-critical-card').style.display = (f==='all'||f==='critical') ? '' : 'none';
+  document.getElementById('al-high-card').style.display     = (f==='all'||f==='high')     ? '' : 'none';
+  document.getElementById('al-medium-card').style.display   = (f==='all'||f==='medium')   ? '' : 'none';
+  document.getElementById('al-low-card').style.display      = (f==='all'||f==='low')      ? '' : 'none';
+  BLOCK_TARGETS = [];
+  renderAlertsTable(critical, 'alerts-critical-tbody', 'al-critical-count');
+  renderAlertsTable(high,     'alerts-high-tbody',     'al-high-count');
+  renderAlertsTable(medium,   'alerts-medium-tbody',   'al-medium-count');
+  renderAlertsTable(low,      'alerts-low-tbody',      'al-low-count');
+  const total = critical.length + high.length + medium.length + low.length;
+  document.getElementById('al-sub').textContent = `Showing ${total} alert${total!==1?'s':''}`;
+}
+
+async function renderAlertsPage() {
+  // load the blocked list FIRST, so the tables know which IPs are already blocked
+  await Promise.all([loadBlocks(), loadQuarantine()]);
+  filterAlerts();
+}
+
+// ── IP BLOCKING ────────────────────────────────────────────────────────────
+let BLOCK_TARGETS = [];             // alerts that have a Block button, by index
+let BLOCK_ROWS = [];             // block/unblock log rows, for the report
+let BLOCKED_SET = new Set();        // IPs already blocked from this dashboard
+const IPV4 = /^(\d{1,3}\.){3}\d{1,3}$/;
+
+// Attacker IP: Linux alerts use data.srcip, Windows logon alerts use data.win.eventdata.ipAddress
+function alertIp(a){ const ip = a.data?.srcip || a.data?.win?.eventdata?.ipAddress; return (ip && ip !== '-' && ip !== '::1' && ip !== '127.0.0.1') ? ip : ''; }
+function esc(t){ return String(t??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c])); }
+
+function blockCell(a) {
+  if (a.syscheck?.path && (a.rule?.groups||[]).includes('malware')) return quarantineCell(a);
+  const ip = alertIp(a);
+  if (CFG.demo || !ip || !IPV4.test(ip) || !a.agent?.id) return '<span style="color:var(--subtle)">–</span>';
+  if (BLOCKED_SET.has(ip)) return '<span class="badge badge-red">Blocked</span>';
+  BLOCK_TARGETS.push({ ip, agent_id: a.agent.id, agent_name: a.agent.name || '', desc: a.rule?.description || '' });
+  return `<button class="btn btn-sm" title="Block ${esc(ip)} on ${esc(a.agent.name)}" onclick="blockFromAlert(${BLOCK_TARGETS.length-1})">Block ${esc(ip)}</button>`;
+}
+
+// ── Styled modal (replaces prompt/confirm) ──
+// opts: {title, sub, info:[[label,value]], input:bool, value, okText, kind:'danger'|'success'}
+// resolves to the reason text (input), true (confirm), or null (cancel)
+function openModal(opts) {
+  return new Promise(resolve => {
+    const ov = document.getElementById('modal-overlay');
+    const $ = id => document.getElementById(id);
+    $('modal-title').textContent = opts.title || '';
+    $('modal-sub').textContent = opts.sub || '';
+    $('modal-icon').className = 'modal-icon' + (opts.kind === 'success' ? ' ok' : '');
+    $('modal-icon').innerHTML = opts.kind === 'success' ? '&#10003;' : '&#9940;';
+    const info = $('modal-info');
+    info.innerHTML = (opts.info || []).map(([k,v]) => `<span>${esc(k)}</span><span>${esc(v)}</span>`).join('');
+    info.style.display = (opts.info && opts.info.length) ? '' : 'none';
+    const wrap = $('modal-input-wrap'), inp = $('modal-input'), err = $('modal-error');
+    wrap.style.display = opts.input ? '' : 'none';
+    inp.value = opts.value || ''; err.textContent = '';
+    const ok = $('modal-ok'), cancel = $('modal-cancel');
+    ok.textContent = opts.okText || 'OK';
+    ok.className = 'btn ' + (opts.kind === 'success' ? 'btn-success' : 'btn-danger');
+    ov.classList.add('show');
+    setTimeout(() => (opts.input ? inp : ok).focus(), 30);
+    function close(val) {
+      ov.classList.remove('show');
+      ok.onclick = cancel.onclick = ov.onclick = document.onkeydown = null;
+      resolve(val);
+    }
+    ok.onclick = () => {
+      if (!opts.input) return close(true);
+      const v = inp.value.trim();
+      if (!v) { err.textContent = 'Please enter a reason.'; inp.focus(); return; }
+      close(v);
+    };
+    cancel.onclick = () => close(null);
+    ov.onclick = e => { if (e.target === ov) close(null); };
+    document.onkeydown = e => {
+      if (e.key === 'Escape') close(null);
+      else if (e.key === 'Enter' && e.target !== cancel) { e.preventDefault(); ok.onclick(); }
+    };
+  });
+}
+
+async function blockFromAlert(i) {
+  const t = BLOCK_TARGETS[i];
+  if (!t) return;
+  const reason = await openModal({
+    title: 'Block IP address',
+    sub: 'The agent will drop all traffic from this IP until an admin unblocks it.',
+    info: [['IP', t.ip], ['Agent', `${t.agent_name} (${t.agent_id})`]],
+    input: true, value: (t.desc||'').trim(), okText: 'Block IP', kind: 'danger' });
+  if (reason === null) return;                       // cancelled
+  try {
+    const r = await fetch('/api/block', { method:'POST', credentials:'same-origin',
+      headers:{'Content-Type':'application/json'},
+      body: JSON.stringify({ ip:t.ip, agent_id:t.agent_id, agent_name:t.agent_name, reason }) });
+    const j = await r.json();
+    if (r.ok) toast(`Blocked ${t.ip} on ${t.agent_name}`);
+    else toast(j.error || 'Block failed', 'error');
+  } catch(e) { toast('Cannot reach the server', 'error'); }
+  await Promise.all([loadBlocks(), loadQuarantine()]);
+  filterAlerts();
+}
+
+function unblockCell(b, firstRowOf) {
+  // only the newest row of a still-blocked IP gets the button
+  if (firstRowOf.has(b.ip)) return '';
+  firstRowOf.add(b.ip);
+  if (!BLOCKED_SET.has(b.ip)) return '';
+  return `<button class="btn btn-sm" onclick="unblockIp('${esc(b.ip)}')">Unblock</button>`;
+}
+
+async function unblockIp(ip) {
+  if (!IPV4.test(ip)) return;
+  const yes = await openModal({
+    title: 'Unblock IP address',
+    sub: 'The firewall rule on the agent will be removed.',
+    info: [['IP', ip]], okText: 'Unblock', kind: 'success' });
+  if (!yes) return;
+  try {
+    const r = await fetch('/api/unblock', { method:'POST', credentials:'same-origin',
+      headers:{'Content-Type':'application/json'}, body: JSON.stringify({ ip }) });
+    const j = await r.json();
+    if (r.ok) toast(`Unblocked ${ip}`);
+    else toast(j.error || 'Unblock failed', 'error');
+  } catch(e) { toast('Cannot reach the server', 'error'); }
+  await Promise.all([loadBlocks(), loadQuarantine()]);
+  filterAlerts();
+}
+
+// ── QUARANTINE (Critical mitigation) ───────────────────────────────────────
+let QUAR = new Map();               // "agentId|/tmp/path" -> newest quarantine item
+let QUAR_ITEMS = [];
+const PENDING_DEL = new Set();      // "agentId|q_file" sent for delete, waiting for the agent's confirm
+const DELETING_BADGE = '<span class="badge badge-yellow" style="color:var(--yellow)"><span class="badge-dot"></span>Deleting...</span>';
+
+function quarantineCell(a) {
+  if (CFG.demo) return '<span style="color:var(--subtle)">–</span>';
+  const q = QUAR.get(`${a.agent?.id}|${a.syscheck.path}`);
+  if (!q) return '<span class="badge badge-red" style="color:var(--red)" title="No quarantine confirm alert yet">Not mitigated</span>';
+  if (q.status !== 'deleted' && PENDING_DEL.has(`${q.agent_id}|${q.q_file}`)) return DELETING_BADGE;
+  if (q.status === 'deleted') return '<span class="badge" style="background:var(--surface2);color:var(--subtle);border:1px solid var(--border)">Deleted</span>';
+  return '<span class="badge badge-green" style="color:var(--green)"><span class="badge-dot"></span>Quarantined</span>';
+}
+
+async function loadQuarantine() {
+  const thead = document.getElementById('quarantine-thead');
+  const tbody = document.getElementById('quarantine-tbody');
+  if (!tbody) return;
+  if (CFG.demo) { thead.innerHTML=''; tbody.innerHTML='<tr><td><div class="empty">Quarantine is off in demo mode.</div></td></tr>'; return; }
+  try {
+    const r = await fetch('/api/quarantine', { credentials:'same-origin' });
+    const j = await r.json();
+    const isAdmin = j.role === 'admin';
+    QUAR_ITEMS = j.items || [];
+    QUAR = new Map();
+    QUAR_ITEMS.forEach(q => { if (q.status === 'deleted') PENDING_DEL.delete(`${q.agent_id}|${q.q_file}`); });
+    QUAR_ITEMS.forEach(q => { const k = `${q.agent_id}|${q.q_src}`; if (!QUAR.has(k)) QUAR.set(k, q); });
+    document.getElementById('quarantine-count').textContent = QUAR_ITEMS.filter(q => q.status === 'quarantined').length;
+    thead.innerHTML = `<tr><th>Time</th><th>Agent</th><th>File</th>${isAdmin?'<th>SHA256</th><th>Moved to</th>':''}<th>Status</th>${isAdmin?'<th>Action</th>':''}</tr>`;
+    const cols = isAdmin ? 7 : 4;
+    if (j.error) { tbody.innerHTML = `<tr><td colspan="${cols}"><div class="empty">${esc(j.error)}</div></td></tr>`; return; }
+    if (!QUAR_ITEMS.length) { tbody.innerHTML = `<tr><td colspan="${cols}"><div class="empty">No files quarantined.</div></td></tr>`; return; }
+    const mono = "font-family:'JetBrains Mono',monospace;font-size:11px";
+    tbody.innerHTML = QUAR_ITEMS.map((q, i) => {
+      const t = new Date(q.time).toLocaleString([],{month:'short',day:'numeric',hour:'2-digit',minute:'2-digit',second:'2-digit'});
+      const pending = q.status !== 'deleted' && PENDING_DEL.has(`${q.agent_id}|${q.q_file}`);
+      const st = pending ? DELETING_BADGE : q.status === 'deleted'
+        ? '<span class="badge" style="background:var(--surface2);color:var(--subtle);border:1px solid var(--border)">Deleted</span>'
+        : '<span class="badge badge-green" style="color:var(--green)"><span class="badge-dot"></span>Quarantined</span>';
+      const act = (q.status === 'quarantined' && !pending)
+        ? `<button class="btn btn-sm" onclick="deleteQuarantined(${i})">Delete for good</button>` : '';
+      return `<tr><td>${esc(t)}</td><td>${esc(q.agent_name)}</td><td style="${mono}">${esc(q.q_src)}</td>
+        ${isAdmin ? `<td style="${mono}" title="${esc(q.q_sha256)}">${esc((q.q_sha256||'').slice(0,16))}…</td><td style="${mono}">${esc(q.q_dest)}</td>` : ''}
+        <td>${st}</td>${isAdmin ? `<td>${act}</td>` : ''}</tr>`;
+    }).join('');
+  } catch(e) {
+    tbody.innerHTML = '<tr><td><div class="empty">Could not load quarantined files.</div></td></tr>';
+  }
+}
+
+async function deleteQuarantined(i) {
+  const q = QUAR_ITEMS[i];
+  if (!q) return;
+  const yes = await openModal({
+    title: 'Delete file for good',
+    sub: 'The file will be removed from quarantine on the agent. This cannot be undone.',
+    info: [['File', q.q_src], ['Agent', `${q.agent_name} (${q.agent_id})`], ['SHA256', (q.q_sha256||'').slice(0,24)+'…']],
+    okText: 'Delete for good', kind: 'danger' });
+  if (!yes) return;
+  try {
+    const r = await fetch('/api/quarantine/delete', { method:'POST', credentials:'same-origin',
+      headers:{'Content-Type':'application/json'}, body: JSON.stringify({ q_file:q.q_file, agent_id:q.agent_id }) });
+    const j = await r.json();
+    if (r.ok) {
+      toast('Delete sent. Waiting for the agent to confirm...');
+      PENDING_DEL.add(`${q.agent_id}|${q.q_file}`);
+      await loadQuarantine(); filterAlerts();
+      pollDelete(`${q.agent_id}|${q.q_file}`);
+    } else toast(j.error || 'Delete failed', 'error');
+  } catch(e) { toast('Cannot reach the server', 'error'); }
+}
+
+// check every 3 s (up to 90 s) until the agent's "deleted" confirm alert arrives
+function pollDelete(key, tries = 0) {
+  setTimeout(async () => {
+    await loadQuarantine(); filterAlerts();
+    if (!PENDING_DEL.has(key)) { toast('Agent confirmed: file deleted'); return; }
+    if (tries < 30) pollDelete(key, tries + 1);
+    else { PENDING_DEL.delete(key); toast('No confirm from the agent yet. Check active-responses.log', 'error'); loadQuarantine(); }
+  }, 3000);
+}
+
+async function loadBlocks() {
+  const thead = document.getElementById('blocked-thead');
+  const tbody = document.getElementById('blocked-tbody');
+  if (!tbody) return;
+  if (CFG.demo) { thead.innerHTML=''; tbody.innerHTML='<tr><td><div class="empty">Blocking is off in demo mode.</div></td></tr>'; return; }
+  try {
+    const r = await fetch('/api/blocks', { credentials:'same-origin' });
+    const j = await r.json();
+    const isAdmin = j.role === 'admin';
+    const rows = j.blocks || [];
+    BLOCK_ROWS = rows;
+    // newest row per IP decides if it is still blocked
+    BLOCKED_SET = new Set();
+    const seen = new Set();
+    rows.forEach(b => { if (seen.has(b.ip)) return; seen.add(b.ip); if (b.result === 'blocked') BLOCKED_SET.add(b.ip); });
+    const firstRowOf = new Set();
+    document.getElementById('blocked-count').textContent = rows.length;
+    thead.innerHTML = `<tr><th>Time</th><th>IP</th><th>Agent</th><th>Reason</th>${isAdmin?'<th>By</th>':''}<th>Result</th>${isAdmin?'<th>Action</th>':''}</tr>`;
+    const cols = isAdmin ? 7 : 5;
+    if (!rows.length) { tbody.innerHTML = `<tr><td colspan="${cols}"><div class="empty">No IPs blocked yet.</div></td></tr>`; return; }
+    tbody.innerHTML = rows.map(b => `<tr>
+      <td><span class="time-tag">${esc(new Date(b.time).toLocaleString())}</span></td>
+      <td><span class="time-tag">${esc(b.ip)}</span></td>
+      <td><span class="agent-tag">${esc(b.agent_name)}</span></td>
+      <td><span class="rule-desc">${esc(b.reason)}</span></td>
+      ${isAdmin ? `<td>${esc(b.blocked_by)}</td>` : ''}
+      <td><span class="badge ${b.result==='blocked'?'badge-red':'badge-yellow'}">${esc(b.result)}</span></td>
+      ${isAdmin ? `<td>${unblockCell(b, firstRowOf)}</td>` : ''}
+    </tr>`).join('');
+  } catch(e) {
+    tbody.innerHTML = '<tr><td><div class="empty">Could not load blocked IPs.</div></td></tr>';
+  }
+}
+
+function renderAlertsTable(alerts, tbodyId, countId) {
+  const tbody = document.getElementById(tbodyId);
+  document.getElementById(countId).textContent = alerts.length;
+  if (!alerts.length){tbody.innerHTML='<tr><td colspan="6"><div class="empty">No alerts in this group.</div></td></tr>';return;}
+  tbody.innerHTML = alerts.map(a=>{
+    const ts = new Date(a['@timestamp']||a.timestamp).toLocaleString([],{month:'short',day:'numeric',hour:'2-digit',minute:'2-digit',second:'2-digit'});
+    const lvl = a.rule?.level??'?';
+    const cat = lvlCategory(+lvl);
+    const catBadge = {critical:'badge-red',high:'badge-yellow',medium:'badge-yellow',low:'badge-blue'};
+    return `<tr>
+      <td><span class="time-tag">${ts}</span></td>
+      <td><span class="agent-tag">${a.agent?.name??'unknown'}</span></td>
+      <td><span class="time-tag">${a.rule?.id??'–'}</span></td>
+      <td><span class="rule-desc" style="max-width:320px">${a.rule?.description??'Unknown rule'}</span></td>
+      <td><span class="badge ${catBadge[cat]}">${cat.charAt(0).toUpperCase()+cat.slice(1)}</span></td>
+      <td>${blockCell(a)}</td>
+    </tr>`;
+  }).join('');
+}
+
+// ── AGENTS PAGE ────────────────────────────────────────────────────────────
+function renderAgentsPage() {
+  const colors=['#3b82f6','#10b981','#f97316','#ef4444','#8b5cf6','#f59e0b'];
+  const initials=n=>n.split(/[-_ ]/)[0].substring(0,2).toUpperCase();
+  const agents = STATE.allAgents;
+  const grid = document.getElementById('agents-grid');
+  document.getElementById('agents-online-count').textContent = agents.filter(a=>a.status==='active').length + ' online';
+  if (!agents.length){grid.innerHTML='<div class="empty">No agents found.</div>';return;}
+  grid.innerHTML = agents.map((a,i)=>{
+    const isActive = a.status==='active';
+    const alertCount = STATE.agentAlertCounts.find(([n])=>n===a.name)?.[1]??0;
+    const osIcon = (a.os||'').toLowerCase().includes('windows')?'🪟':'🐧';
+    return `<div class="agent-card" tabindex="0" role="button" onclick="openAgentPop(${i})" onkeydown="if(event.key==='Enter'||event.key===' '){event.preventDefault();openAgentPop(${i});}">
+      <div class="agent-avatar" style="background:${colors[i%colors.length]}20;color:${colors[i%colors.length]}">${initials(a.name)}<span class="live-dot ${isActive?'':'off'}"></span></div>
+      <div class="agent-card-info" style="flex:1;min-width:0">
+        <h4>${a.name}</h4>
+        <p>${a.ip||a['ip']||'–'}</p>
+        <div class="agent-meta">
+          <span class="badge ${isActive?'badge-green':'badge-red'}"><span class="badge-dot"></span>${isActive?'Active':'Offline'}</span>
+          <span class="badge badge-blue">${osIcon} ${(a.os||'Unknown').substring(0,20)}</span>
+          <span class="badge badge-blue">v${a.version||'–'}</span>
+          ${alertCount>0?`<span class="badge badge-yellow">⚠ ${alertCount} alerts</span>`:''}
+        </div>
+      </div>
+    </div>`;
+  }).join('');
+
+  // agent activity (ranked list)
+  const box = document.getElementById('agent-activity');
+  const counts = STATE.agentAlertCounts;
+  if (!counts.length) { box.innerHTML = '<div class="empty">No alert activity in this period.</div>'; return; }
+  const total = counts.reduce((sum,[,c])=>sum+c,0);
+  const max = Math.max(...counts.map(([,c])=>c),1);
+  const rows = counts.map(([name,count],r)=>{
+    const idx = agents.findIndex(x=>x.name===name);
+    const col = colors[(idx>=0?idx:r)%colors.length];
+    const share = total ? Math.round(count/total*100) : 0;
+    const click = idx>=0 ? `onclick="openAgentPop(${idx})"` : '';
+    return `<div class="activity-row" ${click}>
+      <div class="activity-rank">#${r+1}</div>
+      <div class="activity-name"><div class="activity-ava" style="background:${col}20;color:${col}">${initials(name)}</div><span class="activity-name-text" title="${name}">${name}</span></div>
+      <div class="activity-track"><div class="activity-fill" style="width:${Math.round(count/max*100)}%;background:${col}"></div></div>
+      <div class="activity-num"><strong>${count}</strong>${share}%</div>
+    </div>`;
+  }).join('');
+  box.innerHTML = `<div class="activity-summary">
+      <div class="activity-summary-item"><div class="v">${counts.length}</div><div class="l">Agents reporting</div></div>
+      <div class="activity-summary-item"><div class="v">${counts[0][0]}</div><div class="l">Most active</div></div>
+    </div>${rows}`;
+}
+
+// ── Agent detail popup ────────────────────────────────────────────────────
+function openAgentPop(i) {
+  const colors=['#3b82f6','#10b981','#f97316','#ef4444','#8b5cf6','#f59e0b'];
+  const a = STATE.allAgents[i];
+  if (!a) return;
+  const c = colors[i%colors.length];
+  const isActive = a.status==='active';
+  const initials = a.name.split(/[-_ ]/)[0].substring(0,2).toUpperCase();
+  const mine = STATE.allAlerts.filter(x => x.agent?.name === a.name);
+  const crit = mine.filter(x=>x.rule?.level>=TH.critical).length;
+  const high = mine.filter(x=>x.rule?.level>=TH.high && x.rule?.level<TH.critical).length;
+  const recent = mine.slice(0,5);
+  const recentHtml = recent.length ? recent.map(x=>{
+    const ts = new Date(x['@timestamp']||x.timestamp).toLocaleTimeString([],{hour:'2-digit',minute:'2-digit'});
+    const lvl = x.rule?.level ?? '?';
+    return `<div class="pop-alert"><span class="lvl ${lvlClass(+lvl)}">${lvl}</span><span class="pop-alert-desc">${x.rule?.description||'Unknown'}</span><span class="pop-alert-time">${ts}</span></div>`;
+  }).join('') : '<div class="empty">No alerts for this agent in the selected period.</div>';
+  document.getElementById('agent-pop').innerHTML = `
+    <div class="pop-head">
+      <div class="pop-avatar" style="background:${c}20;color:${c}">${initials}</div>
+      <div>
+        <div class="pop-name">${a.name}</div>
+        <span class="badge ${isActive?'badge-green':'badge-red'}"><span class="badge-dot"></span>${isActive?'Active':'Offline'}</span>
+      </div>
+      <button class="pop-close" onclick="closeAgentPop()" aria-label="Close">×</button>
+    </div>
+    <div class="pop-body">
+      <div class="pop-stats">
+        <div class="pop-stat"><div class="pop-stat-val" style="color:var(--blue)">${mine.length}</div><div class="pop-stat-lbl">Alerts</div></div>
+        <div class="pop-stat"><div class="pop-stat-val" style="color:var(--orange)">${high}</div><div class="pop-stat-lbl">High</div></div>
+        <div class="pop-stat"><div class="pop-stat-val" style="color:var(--red)">${crit}</div><div class="pop-stat-lbl">Critical</div></div>
+      </div>
+      <div class="pop-title">Agent details</div>
+      <div class="pop-grid">
+        <div><div class="pop-item-lbl">Agent ID</div><div class="pop-item-val mono">${a.id||'–'}</div></div>
+        <div><div class="pop-item-lbl">IP address</div><div class="pop-item-val mono">${a.ip||'–'}</div></div>
+        <div><div class="pop-item-lbl">Operating system</div><div class="pop-item-val">${a.os||'Unknown'}</div></div>
+        <div><div class="pop-item-lbl">Agent version</div><div class="pop-item-val mono">v${a.version||'–'}</div></div>
+      </div>
+      <div class="pop-title">Recent alerts</div>
+      <div>${recentHtml}</div>
+    </div>`;
+  document.getElementById('agent-pop-overlay').classList.add('show');
+}
+function closeAgentPop() { document.getElementById('agent-pop-overlay').classList.remove('show'); }
+document.addEventListener('keydown', e => { if (e.key === 'Escape') closeAgentPop(); });
+
+
+// ── SETTINGS PAGE ──────────────────────────────────────────────────────────
+function $(id) { return document.getElementById(id); }
+let toastTimer = null;
+function toast(msg, type) {
+  const t = $('toast');
+  t.textContent = msg; t.className = 'toast show' + (type ? ' ' + type : '');
+  clearTimeout(toastTimer); toastTimer = setTimeout(() => t.classList.remove('show'), 3500);
+}
+
+function levelRange(from, to) { return (to - from <= 1) ? String(from) : from + ' – ' + (to - 1); }
+
+function applyThresholds() {
+  TH = { critical:SET.levels.critical, high:SET.levels.high, medium:SET.levels.medium };
+  $('lbl-critical').textContent = `Critical (≥ ${TH.critical})`;
+  $('lbl-high').textContent     = `High (${levelRange(TH.high, TH.critical)})`;
+  $('lbl-medium').textContent   = `Medium (${levelRange(TH.medium, TH.high)})`;
+  $('sub-high-overview').textContent = `Level ${TH.high} and above`;
+  // sections now have fixed subtitles
+  $('rf-critical').textContent  = `Critical (${TH.critical}+)`;
+  $('rf-high').textContent      = `High (${levelRange(TH.high, TH.critical).replace(' – ','–')})`;
+  $('rf-medium').textContent    = `Medium (${levelRange(TH.medium, TH.high).replace(' – ','–')})`;
+  $('rf-low').textContent       = `Low (<${TH.medium})`;
+}
+
+function applyRefresh() {
+  clearInterval(refreshTimer); refreshTimer = null;
+  const sec = +SET.refresh.interval;
+  if (sec > 0) refreshTimer = setInterval(autoTick, sec * 1000);
+}
+
+// skip a tick while the tab is hidden, a popup is open, or a load is still running
+function autoTick() {
+  if (document.hidden) return;
+  if (document.getElementById('modal-overlay')?.classList.contains('show')) return;
+  if (document.getElementById('refresh-btn')?.disabled) return;
+  loadAll();
+}
+
+function setAutoRefresh(sec) {
+  SET.refresh.interval = +sec;
+  persistSettings();
+  applyRefresh();
+  toast(+sec > 0 ? `Auto refresh every ${+sec >= 60 ? (+sec/60)+' min' : sec+'s'}` : 'Auto refresh off');
+}
+
+function updateLevelPreview() {
+  const c = +$('set-lv-critical').value, h = +$('set-lv-high').value, m = +$('set-lv-medium').value;
+  $('level-preview').innerHTML =
+    `<span class="lp lp-critical">Critical: ${c}+</span>` +
+    `<span class="lp lp-high">High: ${levelRange(h, c)}</span>` +
+    `<span class="lp lp-medium">Medium: ${levelRange(m, h)}</span>` +
+    `<span class="lp lp-low">Low: below ${m}</span>`;
+}
+
+function renderSettingsPage() {
+  const e = SET.email;
+  $('set-email-on').checked = e.enabled;
+  $('set-email-to').value = e.to;
+  $('set-email-pass').value = e.pass || '';
+  $('set-email-critical').checked = e.critical;
+  $('set-email-high').checked = e.high;
+}
+
+function validEmail(v) { return /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(v); }
+
+function saveSettings() {
+  const to = $('set-email-to').value.trim();
+  const on = $('set-email-on').checked;
+  if (on && !validEmail(to)) { toast('Enter a valid email address.', 'error'); return; }
+  SET.email = {
+    enabled: on, to,
+    pass: $('set-email-pass').value.trim(),
+    critical: $('set-email-critical').checked,
+    high: $('set-email-high').checked
+  };
+  persistSettings();
+  toast('Settings saved ✓');
+}
+
+function resetSettings() {
+  SET = cloneDefaults(); persistSettings();
+  applyThresholds(); applyRefresh(); renderSettingsPage();
+  toast('Settings reset to default.', 'info');
+}
+
+function sendTestEmail() {
+  if (!validEmail($('set-email-to').value.trim())) { toast('Enter a valid email address first.', 'error'); return; }
+  toast('Test email queued — check proxy.py terminal for confirmation.', 'info');
+}
+
+applyThresholds();
+$('time-range').value = SET.refresh.range;
+$('auto-refresh').value = String(SET.refresh.interval || 0);
+applyRefresh();
+loadAll();
+
+// ── RULES PAGE ────────────────────────────────────────────────────────────
+let ruleFilterLevel = 'all';
+
+function setRuleFilter(f,btn) {
+  ruleFilterLevel = f;
+  document.querySelectorAll('#rules-level-filter .filter-btn').forEach(b=>b.classList.remove('active'));
+  btn.classList.add('active');
+  filterRules();
+}
+
+function filterRules() {
+  const search = (document.getElementById('rules-search').value||'').toLowerCase();
+  let data = STATE.ruleRows;
+  if (ruleFilterLevel !== 'all') data = data.filter(r=>lvlCategory(r.level)===ruleFilterLevel);
+  if (search) data = data.filter(r=>(r.desc||'').toLowerCase().includes(search)||String(r.id).includes(search));
+  renderRulesTable(data);
+}
+
+function renderRulesPage() { filterRules(); }
+
+function renderRulesTable(rules) {
+  const tbody = document.getElementById('rules-tbody');
+  if (!rules.length){tbody.innerHTML='<tr><td colspan="5"><div class="empty">No rules match the current filter.</div></td></tr>';return;}
+  tbody.innerHTML = rules.map((r,i)=>{
+    const agents = r.agents instanceof Set ? [...r.agents] : (r.agents||[]);
+    return `<tr>
+      <td><span class="time-tag">${i+1}</span></td>
+      <td><span class="time-tag">${r.id}</span></td>
+      <td><span class="rule-desc" style="max-width:360px">${r.desc||'Unknown'}</span></td>
+      <td><strong style="color:var(--text)">${r.count}</strong></td>
+      <td style="max-width:180px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;font-size:11px;color:var(--muted)">${agents.slice(0,3).join(', ')}${agents.length>3?` +${agents.length-3}`:''}
+      </td>
+    </tr>`;
+  }).join('');
+}
+
+// ── Chart renders ──────────────────────────────────────────────────────────
+function buildTimeline(alerts, hours) {
+  const buckets={};
+  for(let h=hours-1;h>=0;h--){
+    const label=new Date(Date.now()-h*3600000).toLocaleTimeString([],{hour:'2-digit',minute:'2-digit'});
+    buckets[label]={critical:0,high:0,medium:0,low:0};
+  }
+  alerts.forEach(a=>{
+    const h=Math.floor((Date.now()-new Date(a['@timestamp']||a.timestamp).getTime())/3600000);
+    if(h<hours){
+      const label=new Date(Date.now()-h*3600000).toLocaleTimeString([],{hour:'2-digit',minute:'2-digit'});
+      if(buckets[label]){
+        const l=a.rule.level;
+        if(l>=TH.critical)buckets[label].critical++;else if(l>=TH.high)buckets[label].high++;else if(l>=TH.medium)buckets[label].medium++;else buckets[label].low++;
+      }
+    }
+  });
+  renderTimeline(Object.keys(buckets),Object.values(buckets));
+}
+
+function buildLevelChart(alerts) {
+  const lc={};alerts.forEach(a=>{lc[a.rule.level]=(lc[a.rule.level]||0)+1;});
+  const sl=Object.entries(lc).sort((a,b)=>+a[0]-+b[0]);
+  renderLevelChart(sl.map(([l])=>'L'+l),sl.map(([,c])=>c));
+}
+
+function buildRuleChart(alerts) {
+  const rc={};alerts.forEach(a=>{rc[a.rule.description]=(rc[a.rule.description]||0)+1;});
+  const top=Object.entries(rc).sort((a,b)=>b[1]-a[1]).slice(0,8);
+  renderRuleChart(top.map(([r])=>r),top.map(([,c])=>c));
+}
+
+function renderTimeline(labels,data){
+  dc('timeline');
+  const ctx=document.getElementById('timeline-chart').getContext('2d');
+  charts.timeline=new Chart(ctx,{type:'bar',data:{labels,datasets:[
+    {label:'Critical',data:data.map(d=>d.critical),backgroundColor:'rgba(239,68,68,.7)',stack:'a',borderRadius:3},
+    {label:'High',    data:data.map(d=>d.high),    backgroundColor:'rgba(249,115,22,.7)',stack:'a',borderRadius:3},
+    {label:'Medium',  data:data.map(d=>d.medium),  backgroundColor:'rgba(245,158,11,.6)',stack:'a',borderRadius:3},
+    {label:'Low',     data:data.map(d=>d.low),     backgroundColor:'rgba(139,92,246,.35)',stack:'a',borderRadius:3},
+  ]},options:{responsive:true,maintainAspectRatio:false,
+    plugins:{legend:{labels:{color:'#9b93d1',font:{size:11},boxWidth:10}}},
+    scales:{x:{stacked:true,ticks:{color:'#9b93d1',font:{size:10},maxTicksLimit:10},grid:{color:'rgba(95,1,251,.07)'},border:{display:false}},
+            y:{stacked:true,ticks:{color:'#9b93d1',font:{size:10}},grid:{color:'rgba(95,1,251,.07)'},border:{display:false}}}}});
+}
+
+function renderDonut(c,h,m,l){
+  dc('donut');
+  const ctx=document.getElementById('donut-chart').getContext('2d');
+  charts.donut=new Chart(ctx,{type:'doughnut',data:{labels:['Critical','High','Medium','Low'],
+    datasets:[{data:[c,h,m,l],backgroundColor:['rgba(239,68,68,.75)','rgba(249,115,22,.75)','rgba(245,158,11,.65)','rgba(139,92,246,.5)'],borderWidth:0,hoverOffset:4}]},
+    options:{responsive:true,maintainAspectRatio:false,cutout:'70%',
+      plugins:{legend:{position:'bottom',labels:{color:'#9b93d1',font:{size:11},boxWidth:10,padding:14}}}}});
+}
+
+function renderLevelChart(labels,data){
+  dc('level');
+  const ctx=document.getElementById('level-chart').getContext('2d');
+  const colors=labels.map(l=>{const n=parseInt(l.replace('L',''));if(n>=TH.critical)return'rgba(239,68,68,.7)';if(n>=TH.high)return'rgba(249,115,22,.7)';if(n>=TH.medium)return'rgba(245,158,11,.6)';return'rgba(139,92,246,.5)';});
+  charts.level=new Chart(ctx,{type:'bar',data:{labels,datasets:[{label:'Alerts',data,backgroundColor:colors,borderRadius:6}]},
+    options:{responsive:true,maintainAspectRatio:false,plugins:{legend:{display:false}},
+      scales:{x:{ticks:{color:'#9b93d1',font:{size:10}},grid:{color:'rgba(95,1,251,.07)'},border:{display:false}},
+              y:{ticks:{color:'#9b93d1',font:{size:10}},grid:{color:'rgba(95,1,251,.07)'},border:{display:false}}}}});
+}
+
+function renderRuleChart(labels,data){
+  dc('rule');
+  const ctx=document.getElementById('rule-chart').getContext('2d');
+  charts.rule=new Chart(ctx,{type:'bar',data:{labels:labels.map(l=>l.length>20?l.substring(0,20)+'…':l),datasets:[{label:'Count',data,backgroundColor:'rgba(95,1,251,.65)',borderRadius:5}]},
+    options:{indexAxis:'y',responsive:true,maintainAspectRatio:false,plugins:{legend:{display:false}},
+      scales:{x:{ticks:{color:'#9b93d1',font:{size:10}},grid:{color:'rgba(95,1,251,.07)'},border:{display:false}},
+              y:{ticks:{color:'#b3abe3',font:{size:10}},grid:{display:false},border:{display:false}}}}});
+}
+
+// ── EXPORT REPORT (CSV / PDF) ──────────────────────────────────────────────
+let EXP_FMT = 'pdf';
+function toLocalInput(d) { const p = n => String(n).padStart(2,'0'); return `${d.getFullYear()}-${p(d.getMonth()+1)}-${p(d.getDate())}T${p(d.getHours())}:${p(d.getMinutes())}`; }
+function expQuick(days) {
+  const to = new Date(), from = new Date(to.getTime() - days*86400000);
+  $('exp-from').value = toLocalInput(from); $('exp-to').value = toLocalInput(to);
+}
+function expFormat(f) {
+  EXP_FMT = f;
+  $('exp-fmt-pdf').classList.toggle('active', f === 'pdf');
+  $('exp-fmt-csv').classList.toggle('active', f === 'csv');
+}
+function openExport() {
+  const hrs = +(SET.refresh?.range || 24);
+  const to = new Date(), from = new Date(to.getTime() - hrs*3600000);
+  $('exp-from').value = toLocalInput(from); $('exp-to').value = toLocalInput(to);
+  $('exp-error').textContent = '';
+  $('export-overlay').classList.add('show');
+}
+function closeExport() { $('export-overlay').classList.remove('show'); }
+
+// every alert between two dates (1000 per page, no limit)
+async function fetchAlertsBetween(fromIso, toIso) {
+  const PAGE = 1000, all = [];
+  let after = null;
+  while (true) {
+    const body = { size: PAGE, track_total_hits: false,
+      sort: [{'@timestamp':{order:'desc'}}, {'id':{order:'desc'}}],
+      query: { bool:{ filter:[{range:{'@timestamp':{gte:fromIso, lte:toIso}}}],
+                      must_not:[{terms:{'rule.groups':['hawkeye_mitigation']}}] } } };
+    if (after) body.search_after = after;
+    const r = await osSearch(body);
+    if (r.error) throw new Error(r.error);
+    const page = r.hits?.hits || [];
+    all.push(...page.map(h => h._source));
+    if (page.length < PAGE) break;
+    after = page[page.length-1].sort;
+  }
+  return all;
+}
+
+// what was done about this alert
+function mitigationText(a) {
+  if (a.syscheck?.path && (a.rule?.groups||[]).includes('malware')) {
+    const q = QUAR.get(`${a.agent?.id}|${a.syscheck.path}`);
+    if (!q) return 'Not mitigated';
+    return q.status === 'deleted' ? 'Quarantined, then deleted' : 'Quarantined';
+  }
+  const ip = alertIp(a);
+  if (ip && BLOCKED_SET.has(ip)) return 'IP blocked';
+  return '';
+}
+
+function alertRow(a) {
+  const lvl = +(a.rule?.level ?? 0);
+  const cat = lvlCategory(lvl);
+  return {
+    time: new Date(a['@timestamp'] || a.timestamp),
+    agent: a.agent?.name || '', agentIp: a.agent?.ip || '',
+    ruleId: a.rule?.id || '', level: lvl, severity: cat.charAt(0).toUpperCase()+cat.slice(1),
+    desc: a.rule?.description || '', srcip: alertIp(a) || '', file: a.syscheck?.path || '',
+    mitre: (a.rule?.mitre?.id || []).join(' '), action: mitigationText(a)
+  };
+}
+
+// stop Excel from running a cell as a formula (CSV injection)
+function csvCell(v) {
+  let s = String(v ?? '');
+  if (/^[=+\-@\t\r]/.test(s)) s = "'" + s;
+  return /[",\n\r]/.test(s) ? '"' + s.replace(/"/g, '""') + '"' : s;
+}
+function fileStamp(d) { return toLocalInput(d).replace(/[-:]/g,'').replace('T','-'); }
+
+function downloadCsv(rows, from, to) {
+  const head = ['Time','Agent','Agent IP','Rule ID','Level','Severity','Description','Source IP','File','MITRE ATT&CK','Action taken'];
+  const lines = [head.join(',')].concat(rows.map(r => [
+    r.time.toLocaleString(), r.agent, r.agentIp, r.ruleId, r.level, r.severity, r.desc, r.srcip, r.file, r.mitre, r.action
+  ].map(csvCell).join(',')));
+  const blob = new Blob(['﻿' + lines.join('\r\n')], { type:'text/csv;charset=utf-8' });
+  const a = document.createElement('a');
+  a.href = URL.createObjectURL(blob);
+  a.download = `hawkeye-alerts-${fileStamp(from)}-to-${fileStamp(to)}.csv`;
+  document.body.appendChild(a); a.click(); a.remove();
+  setTimeout(() => URL.revokeObjectURL(a.href), 2000);
+}
+
+function topN(rows, key, n = 5) {
+  const m = new Map();
+  rows.forEach(r => { const k = r[key]; if (k) m.set(k, (m.get(k) || 0) + 1); });
+  return [...m.entries()].sort((a,b) => b[1]-a[1]).slice(0, n);
+}
+
+function buildPdfHtml(rows, from, to, levels) {
+  const fmt = d => d.toLocaleString([], {year:'numeric',month:'short',day:'numeric',hour:'2-digit',minute:'2-digit'});
+  const cnt = s => rows.filter(r => r.severity === s).length;
+  const user = sessionStorage.getItem('hawkeye-analyst') || '–';
+  const role = sessionStorage.getItem('hawkeye-role') || '';
+  const inRange = t => { const d = new Date(t); return d >= from && d <= to; };
+  const blocks = (typeof BLOCK_ROWS !== 'undefined' ? BLOCK_ROWS : []).filter(b => inRange(b.time));
+  const quars = (QUAR_ITEMS || []).filter(q => inRange(q.time));
+  const MAX = 2000, shown = rows.slice(0, MAX);
+  const sevColor = {Critical:'#dc2626', High:'#ea580c', Medium:'#ca8a04', Low:'#7c3aed'};
+  const topTable = (title, list, label) => `<div class="box"><h3>${title}</h3>${list.length ? `<table><tr><th>${label}</th><th class="n">Alerts</th></tr>${list.map(([k,v]) => `<tr><td>${esc(k)}</td><td class="n">${v}</td></tr>`).join('')}</table>` : '<p class="muted">None</p>'}</div>`;
+  const logo = document.querySelector('.logo-mark svg')?.outerHTML || '';
+  return `<!DOCTYPE html><html><head><meta charset="utf-8"><title>HawkeyeSOC report ${esc(fmt(from))} to ${esc(fmt(to))}</title>
+<style>
+  @page { size:A4; margin:14mm; }
+  * { box-sizing:border-box; }
+  body { font-family:Arial,Helvetica,sans-serif; color:#1f2937; font-size:11px; margin:0; }
+  .head { display:flex; align-items:center; gap:12px; border-bottom:3px solid #5F01FB; padding-bottom:10px; margin-bottom:14px; }
+  .logo { width:44px; height:44px; border-radius:10px; background:linear-gradient(135deg,#5F01FB,#8b4dff); -webkit-print-color-adjust:exact; print-color-adjust:exact; }
+  h1 { font-size:20px; margin:0; color:#111827; } h2 { font-size:14px; margin:18px 0 8px; color:#5F01FB; } h3 { font-size:12px; margin:0 0 6px; }
+  .meta { display:grid; grid-template-columns:110px 1fr; gap:3px 10px; margin-bottom:12px; }
+  .meta b { color:#6b7280; font-weight:600; }
+  .kpis { display:grid; grid-template-columns:repeat(5,1fr); gap:8px; }
+  .kpi { border:1px solid #e5e7eb; border-radius:8px; padding:8px 10px; }
+  .kpi .v { font-size:20px; font-weight:700; } .kpi .l { color:#6b7280; font-size:10px; text-transform:uppercase; }
+  .row3 { display:grid; grid-template-columns:repeat(3,1fr); gap:10px; }
+  .box { border:1px solid #e5e7eb; border-radius:8px; padding:8px; }
+  table { width:100%; border-collapse:collapse; }
+  th, td { text-align:left; padding:4px 5px; border-bottom:1px solid #eef0f3; vertical-align:top; }
+  th { background:#f3f0ff; color:#4c1d95; font-size:10px; -webkit-print-color-adjust:exact; print-color-adjust:exact; }
+  .n { text-align:right; } .muted { color:#9ca3af; margin:0; }
+  .sev { font-weight:700; } .mono { font-family:Consolas,monospace; font-size:10px; }
+  tr { page-break-inside:avoid; } thead { display:table-header-group; }
+  .foot { margin-top:16px; color:#9ca3af; font-size:9px; text-align:center; }
+  .noprint { margin:10px 0; } @media print { .noprint { display:none; } }
+</style></head><body>
+<div class="noprint"><button onclick="window.print()">Save as PDF / Print</button> In the print window, choose "Save as PDF".</div>
+<div class="head"><div class="logo">${logo}</div><div><h1>HawkeyeSOC Security Report</h1><div class="muted">Alerts, detections and mitigation actions</div></div></div>
+<div class="meta">
+  <b>Period</b><span>${esc(fmt(from))} to ${esc(fmt(to))}</span>
+  <b>Severity</b><span>${esc(levels.join(', '))}</span>
+  <b>Generated</b><span>${esc(fmt(new Date()))}</span>
+  <b>Generated by</b><span>${esc(user)}${role ? ' (' + esc(role) + ')' : ''}</span>
+</div>
+<h2>1. Summary</h2>
+<div class="kpis">
+  <div class="kpi"><div class="v">${rows.length}</div><div class="l">Total alerts</div></div>
+  ${['Critical','High','Medium','Low'].map(s => `<div class="kpi"><div class="v" style="color:${sevColor[s]}">${cnt(s)}</div><div class="l">${s}</div></div>`).join('')}
+</div>
+<h2>2. Top findings</h2>
+<div class="row3">${topTable('Top rules', topN(rows,'desc'), 'Rule')}${topTable('Top source IPs', topN(rows,'srcip'), 'IP')}${topTable('Alerts by agent', topN(rows,'agent',10), 'Agent')}</div>
+<h2>3. Mitigation actions</h2>
+<div class="row3" style="grid-template-columns:1fr 1fr">
+  <div class="box"><h3>IP blocking (${blocks.length})</h3>${blocks.length ? `<table><tr><th>Time</th><th>IP</th><th>Agent</th><th>Result</th></tr>${blocks.map(b => `<tr><td>${esc(fmt(new Date(b.time)))}</td><td class="mono">${esc(b.ip)}</td><td>${esc(b.agent_name)}</td><td>${esc(b.result)}</td></tr>`).join('')}</table>` : '<p class="muted">No manual block or unblock actions in this period.</p>'}</div>
+  <div class="box"><h3>File quarantine (${quars.length})</h3>${quars.length ? `<table><tr><th>Time</th><th>Agent</th><th>File</th><th>Status</th></tr>${quars.map(q => `<tr><td>${esc(fmt(new Date(q.time)))}</td><td>${esc(q.agent_name)}</td><td class="mono">${esc(q.q_src)}</td><td>${esc(q.status)}</td></tr>`).join('')}</table>` : '<p class="muted">No files quarantined in this period.</p>'}</div>
+</div>
+<h2>4. Alert details${rows.length > MAX ? ` (first ${MAX} of ${rows.length}, export CSV for all)` : ''}</h2>
+${shown.length ? `<table><thead><tr><th>Time</th><th>Agent</th><th>Rule</th><th>Lvl</th><th>Severity</th><th>Description</th><th>Source IP / File</th><th>Action</th></tr></thead><tbody>
+${shown.map(r => `<tr><td>${esc(fmt(r.time))}</td><td>${esc(r.agent)}</td><td class="mono">${esc(r.ruleId)}</td><td>${r.level}</td><td class="sev" style="color:${sevColor[r.severity]}">${r.severity}</td><td>${esc(r.desc)}</td><td class="mono">${esc(r.srcip || r.file)}</td><td>${esc(r.action)}</td></tr>`).join('')}
+</tbody></table>` : '<p class="muted">No alerts in this period.</p>'}
+<script>window.onload = () => setTimeout(() => window.print(), 400);<\/script>
+</body></html>`;
+}
+
+async function runExport() {
+  const err = $('exp-error'); err.textContent = '';
+  const from = new Date($('exp-from').value), to = new Date($('exp-to').value);
+  if (isNaN(from) || isNaN(to)) { err.textContent = 'Please pick both dates.'; return; }
+  if (from >= to) { err.textContent = '"From" must be before "To".'; return; }
+  const levels = ['Critical','High','Medium','Low'].filter(s => $('exp-' + s.toLowerCase()).checked);
+  if (!levels.length) { err.textContent = 'Tick at least one severity.'; return; }
+  // open the PDF window now, so the browser does not block it as a popup
+  const win = EXP_FMT === 'pdf' ? window.open('', '_blank') : null;
+  if (EXP_FMT === 'pdf' && !win) { err.textContent = 'Popup blocked. Allow popups for this site and try again.'; return; }
+  if (win) win.document.write('<p style="font-family:Arial;padding:20px">Building report...</p>');
+  const btn = $('exp-go'); btn.disabled = true; btn.textContent = 'Exporting...';
+  try {
+    let src;
+    if (CFG.demo) src = STATE.allAlerts.filter(a => { const d = new Date(a['@timestamp']||a.timestamp); return d >= from && d <= to; });
+    else { await Promise.all([loadBlocks(), loadQuarantine()]); src = await fetchAlertsBetween(from.toISOString(), to.toISOString()); }
+    const rows = src.map(alertRow).filter(r => levels.includes(r.severity));
+    if (EXP_FMT === 'csv') downloadCsv(rows, from, to);
+    else { win.document.open(); win.document.write(buildPdfHtml(rows, from, to, levels)); win.document.close(); }
+    closeExport();
+    toast(`Exported ${rows.length} alert${rows.length !== 1 ? 's' : ''}`);
+  } catch (e) {
+    if (win) win.close();
+    err.textContent = 'Export failed: ' + (e.message || e);
+  } finally { btn.disabled = false; btn.textContent = 'Export'; }
+}
+
+function showError(msg){document.getElementById('error-area').innerHTML=`<div class="error-bar">⚠ ${msg} — check proxy.py is running and config is correct.</div>`;}
+</script>
+<div class="modal-overlay" id="modal-overlay">
+  <div class="modal" role="dialog" aria-modal="true" aria-labelledby="modal-title">
+    <div class="modal-head">
+      <div class="modal-icon" id="modal-icon">&#9940;</div>
+      <div><div class="modal-title" id="modal-title"></div><div class="modal-sub" id="modal-sub"></div></div>
+    </div>
+    <div class="modal-info" id="modal-info"></div>
+    <div id="modal-input-wrap">
+      <label class="modal-label" for="modal-input">Reason</label>
+      <input class="modal-input" id="modal-input" maxlength="200" autocomplete="off">
+      <div class="modal-error" id="modal-error"></div>
+    </div>
+    <div class="modal-actions">
+      <button class="btn btn-ghost" id="modal-cancel">Cancel</button>
+      <button class="btn btn-danger" id="modal-ok"></button>
+    </div>
+  </div>
+</div>
+<div class="modal-overlay" id="export-overlay">
+  <div class="modal" role="dialog" aria-modal="true" aria-labelledby="export-title" style="width:460px">
+    <div class="modal-head">
+      <div class="modal-icon ok">&#8681;</div>
+      <div><div class="modal-title" id="export-title">Export report</div><div class="modal-sub">Pick a time range, severity and format.</div></div>
+    </div>
+    <div class="exp-quick">
+      <button class="btn btn-ghost btn-sm" onclick="expQuick(1)">Last 24 hours</button>
+      <button class="btn btn-ghost btn-sm" onclick="expQuick(7)">Last 7 days</button>
+      <button class="btn btn-ghost btn-sm" onclick="expQuick(30)">Last 30 days</button>
+    </div>
+    <div class="exp-grid">
+      <div><label class="modal-label" for="exp-from">From</label><input class="modal-input" type="datetime-local" id="exp-from"></div>
+      <div><label class="modal-label" for="exp-to">To</label><input class="modal-input" type="datetime-local" id="exp-to"></div>
+    </div>
+    <label class="modal-label">Severity</label>
+    <div class="exp-checks">
+      <label><input type="checkbox" id="exp-critical" checked> Critical</label>
+      <label><input type="checkbox" id="exp-high" checked> High</label>
+      <label><input type="checkbox" id="exp-medium" checked> Medium</label>
+      <label><input type="checkbox" id="exp-low" checked> Low</label>
+    </div>
+    <label class="modal-label">Format</label>
+    <div class="exp-format">
+      <button class="btn btn-ghost active" id="exp-fmt-pdf" onclick="expFormat('pdf')">PDF report</button>
+      <button class="btn btn-ghost" id="exp-fmt-csv" onclick="expFormat('csv')">CSV (Excel)</button>
+    </div>
+    <div class="modal-error" id="exp-error"></div>
+    <div class="modal-actions">
+      <button class="btn btn-ghost" onclick="closeExport()">Cancel</button>
+      <button class="btn btn-primary" id="exp-go" onclick="runExport()">Export</button>
+    </div>
+  </div>
+</div>
+
+
+<script src="/hawkeye-kpis.js"></script>
+</body>
+</html>

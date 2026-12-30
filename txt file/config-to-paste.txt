@@ -1,0 +1,36 @@
+===== 1) MANAGER: /var/ossec/etc/rules/local_rules.xml (paste at the end) =====
+<!-- Add to the MANAGER: /var/ossec/etc/rules/local_rules.xml (at the end) -->
+<group name="hawkeye_mitigation,">
+  <rule id="100020" level="3">
+    <decoded_as>json</decoded_as>
+    <field name="hawkeye_action">^quarantined$</field>
+    <description>HawkEye: malware file quarantined: $(q_src)</description>
+  </rule>
+  <rule id="100021" level="3">
+    <decoded_as>json</decoded_as>
+    <field name="hawkeye_action">^deleted$</field>
+    <description>HawkEye: quarantined file deleted for good: $(q_file)</description>
+  </rule>
+</group>
+
+===== 2) MANAGER: /var/ossec/etc/ossec.conf (inside <ossec_config>, next to firewall-drop) =====
+<!-- Add to the MANAGER: /var/ossec/etc/ossec.conf, inside <ossec_config>,
+     next to your firewall-drop active-response block -->
+<command>
+  <name>quarantine-file</name>
+  <executable>quarantine-file</executable>
+  <timeout_allowed>no</timeout_allowed>
+</command>
+
+<active-response>
+  <command>quarantine-file</command>
+  <location>local</location>
+  <rules_id>100012</rules_id>
+</active-response>
+
+===== 3) AGENT: /var/ossec/etc/ossec.conf (inside <ossec_config>) =====
+<!-- Add to the AGENT: /var/ossec/etc/ossec.conf, inside <ossec_config> -->
+<localfile>
+  <log_format>json</log_format>
+  <location>/var/ossec/logs/quarantine.json</location>
+</localfile>

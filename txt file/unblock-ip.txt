@@ -1,0 +1,14 @@
+#!/bin/bash
+# Wazuh active-response script: removes the firewall-drop block for one IP.
+# Put on the AGENT at /var/ossec/active-response/bin/unblock-ip
+LOG=/var/ossec/logs/active-responses.log
+read -r INPUT
+IP=$(echo "$INPUT" | grep -oP '"srcip"\s*:\s*"\K[0-9a-fA-F:.]+' | head -1)
+if [[ -z "$IP" ]]; then
+  echo "$(date '+%Y/%m/%d %H:%M:%S') unblock-ip: no srcip found" >> "$LOG"; exit 1
+fi
+for CHAIN in INPUT FORWARD; do
+  while iptables -D "$CHAIN" -s "$IP" -j DROP 2>/dev/null; do :; done
+done
+echo "$(date '+%Y/%m/%d %H:%M:%S') unblock-ip: removed block for $IP" >> "$LOG"
+exit 0

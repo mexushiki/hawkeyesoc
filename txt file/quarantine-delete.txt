@@ -1,0 +1,37 @@
+#!/usr/bin/python3
+# HawkEye Active Response: delete one file from /var/ossec/quarantine for good.
+# Only run from the dashboard by an admin (Wazuh API, command "!quarantine-delete").
+# Writes a JSON line so Wazuh raises a "deleted for good" confirm alert (rule 100021).
+import sys, json, os, re, datetime
+
+QDIR   = "/var/ossec/quarantine"
+AR_LOG = "/var/ossec/logs/active-responses.log"
+Q_LOG  = "/var/ossec/logs/quarantine.json"
+
+def ar_log(msg):
+    now = datetime.datetime.now().strftime("%Y/%m/%d %H:%M:%S")
+    with open(AR_LOG, "a") as f:
+        f.write(f"{now} active-response/bin/quarantine-delete: {msg}\n")
+
+def main():
+    try:
+        msg = json.loads(sys.stdin.readline())
+    except Exception:
+        ar_log("could not read input"); return 1
+    if msg.get("command") != "add":
+        return 0
+    qfile = str(((msg.get("parameters", {}).get("alert", {}) or {}).get("data") or {}).get("qfile", ""))
+    # a plain file name only: no slashes, no ".."
+    if not re.fullmatch(r"[A-Za-z0-9._-]{1,140}", qfile) or ".." in qfile:
+        ar_log(f"refused: bad file name {qfile!r}"); return 1
+    full = os.path.join(QDIR, qfile)
+    if os.path.dirname(os.path.realpath(full)) != QDIR or not os.path.isfile(full):
+        ar_log(f"refused: {qfile} is not in quarantine"); return 1
+    os.remove(full)
+    ar_log(f"deleted {full}")
+    with open(Q_LOG, "a") as f:
+        f.write(json.dumps({"hawkeye_action": "deleted", "q_file": qfile}) + "\n")
+    return 0
+
+if __name__ == "__main__":
+    sys.exit(main())

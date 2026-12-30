@@ -1,0 +1,64 @@
+#!/usr/bin/python3
+# HawkEye Active Response: quarantine a malware file dropped in /tmp.
+# Runs on the agent when rule 100012 fires. Moves the file to
+# /var/ossec/quarantine, removes all permissions, and writes a JSON
+# line to /var/ossec/logs/quarantine.json so Wazuh raises a
+# "file quarantined" confirm alert (rule 100020).
+import sys, json, os, re, hashlib, shutil, datetime
+
+QDIR   = "/var/ossec/quarantine"
+WATCH  = "/tmp"
+AR_LOG = "/var/ossec/logs/active-responses.log"
+Q_LOG  = "/var/ossec/logs/quarantine.json"
+
+def ar_log(msg):
+    now = datetime.datetime.now().strftime("%Y/%m/%d %H:%M:%S")
+    with open(AR_LOG, "a") as f:
+        f.write(f"{now} active-response/bin/quarantine-file: {msg}\n")
+
+def q_log(obj):
+    with open(Q_LOG, "a") as f:
+        f.write(json.dumps(obj) + "\n")
+
+def sha256(path):
+    h = hashlib.sha256()
+    with open(path, "rb") as f:
+        for chunk in iter(lambda: f.read(65536), b""):
+            h.update(chunk)
+    return h.hexdigest()
+
+def main():
+    try:
+        msg = json.loads(sys.stdin.readline())
+    except Exception:
+        ar_log("could not read input"); return 1
+    if msg.get("command") != "add":
+        return 0
+    alert = msg.get("parameters", {}).get("alert", {})
+    path  = (alert.get("syscheck") or {}).get("path", "")
+    if not path:
+        ar_log("no file path in alert"); return 1
+
+    # only touch real files inside /tmp, never links or anything outside it
+    real = os.path.realpath(path)
+    if os.path.islink(path) or not real.startswith(WATCH + "/") or not os.path.isfile(real):
+        ar_log(f"refused: {path!r} is not a regular file in {WATCH}"); return 1
+
+    os.makedirs(QDIR, mode=0o700, exist_ok=True)
+    os.chmod(QDIR, 0o700)
+    digest = sha256(real)
+    safe   = re.sub(r"[^A-Za-z0-9._-]", "_", os.path.basename(real))[:100]
+    qname  = datetime.datetime.now().strftime("%Y%m%dT%H%M%S") + "_" + safe
+    dest   = os.path.join(QDIR, qname)
+
+    shutil.move(real, dest)
+    os.chown(dest, 0, 0)
+    os.chmod(dest, 0)          # no read, write or run for anyone
+
+    ar_log(f"quarantined {path} -> {dest} sha256={digest}")
+    q_log({"hawkeye_action": "quarantined", "q_src": path, "q_file": qname,
+           "q_dest": dest, "q_sha256": digest, "q_alert_id": alert.get("id", "")})
+    return 0
+
+if __name__ == "__main__":
+    sys.exit(main())
